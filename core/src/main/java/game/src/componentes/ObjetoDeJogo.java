@@ -2,21 +2,17 @@ package game.src.componentes;
 
 import com.badlogic.gdx.math.Shape2D;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 
-public class ObjetoDeJogo implements Shape2D{
-    protected Vector2 posicao;
+public class ObjetoDeJogo extends Sprite implements Shape2D{
 
     public ObjetoDeJogo(float x, float y){
-        posicao = new Vector2(x, y);
-    }
-
-    public ObjetoDeJogo(Vector2 posicao){
-        this.posicao = posicao;
+        setPosition(x, y);
     }
 
     @Override
     public boolean contains(Vector2 point) {
-        if(point.equals(posicao)){
+        if(getX() == point.x && getY() == point.y){
             return true;
         }
         return false;
@@ -24,25 +20,10 @@ public class ObjetoDeJogo implements Shape2D{
 
     @Override
     public boolean contains(float x, float y) {
-        if(posicao.x == x && posicao.y == y){
+        if(getX() == x && getY() == y){
             return true;
         }
         return false;
     }
 
-    public Vector2 getPosicao() {
-        return posicao;
-    }
-
-    public float getX(){
-        return posicao.x;
-    }
-
-    public float getY(){
-        return posicao.y;
-    }
-
-    public void setPosicao(Vector2 posicao) {
-        this.posicao = posicao;
-    }
 }

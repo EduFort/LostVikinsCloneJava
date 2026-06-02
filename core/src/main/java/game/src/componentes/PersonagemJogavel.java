@@ -3,19 +3,18 @@ package game.src.componentes;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Vector2;
 
 public class PersonagemJogavel extends Personagem{
     float velocidade;
-    Texture teste = new Texture(Gdx.files.internal("assets/bucket.png"));
-
-    public PersonagemJogavel(Vector2 posicao, int vidas, String sprite, boolean vivo) {
-        super(posicao, 50, 100, vidas, sprite, vivo);
-    }
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite) {
         super(x, y, vidas, sprite);
+        velocidade = 100;
+        setTexture( new Texture(Gdx.files.internal("assets/bucket.png")));
+        setRegion(0, 0, 64, 64);
+        setSize(64, 64);
+        setColor(1, 1, 1, 1);
+        setOrigin(0, 0);
     }
     
     @Override
@@ -38,7 +37,4 @@ public class PersonagemJogavel extends Personagem{
         }
     }
 
-    public void desenhar(SpriteBatch batch){
-        batch.draw(teste, posicao.x, posicao.y);
-    }
 }
