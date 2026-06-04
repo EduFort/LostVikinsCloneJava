@@ -17,7 +17,7 @@ public class LostVikings extends ApplicationAdapter {
 
     @Override
     public void create() {
-        personagem1 = new PersonagemJogavel(100, 100, 3, "Vikings.png");
+        personagem1 = new PersonagemAtaque(100, 100, 3, "Vikings.png");
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         camera.setToOrtho(false, 800, 480);
@@ -36,7 +36,7 @@ public class LostVikings extends ApplicationAdapter {
         personagem1.draw(batch);
         batch.end();
 
-        personagem1.andar(100);
+        personagem1.controles();
         
     }
 }

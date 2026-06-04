@@ -1,8 +1,6 @@
 package game.src.componentes;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
 
 public class Personagem extends ObjetoColisivo {
     int vidas;
@@ -18,7 +16,6 @@ public class Personagem extends ObjetoColisivo {
 
     protected void setSprite(String sprite) {
         this.sprite = sprite;
-        System.out.println(sprite);
     }
 
     public void andar(float x){
