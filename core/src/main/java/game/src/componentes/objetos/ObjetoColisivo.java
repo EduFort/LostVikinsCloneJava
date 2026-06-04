@@ -1,5 +1,4 @@
-package game.src.componentes;
-
+package game.src.componentes.objetos;
 
 public class ObjetoColisivo extends ObjetoDeJogo{
 
@@ -14,10 +13,3 @@ public class ObjetoColisivo extends ObjetoDeJogo{
         return false;
     }
 }
-
-/* Regras:
-
-    Não pode sair do mapa.
-    Não pode estar dentro de outro objeto.
-
-*/

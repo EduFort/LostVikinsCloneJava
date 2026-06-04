@@ -1,19 +1,34 @@
-package game.src.componentes;
+package game.src.componentes.objetos;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 
-public class PersonagemJogavel extends Personagem {
+import game.src.componentes.interfaces.Controlador;
+
+public class PersonagemJogavel extends Personagem implements Controlador {
     float velocidade;
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite) {
         super(x, y, vidas, sprite);
+        velocidade = 150;
+    }
+
+    @Override
+    public void setSprite(String sprite) {
+        super.setSprite(sprite);
+        setRegion(7, 9, 32, 32);
+        setSize(64, 64);
+        setColor(1, 1, 1, 1);
+        setOrigin(0, 0);
     }
 
     @Override
     public void andar(float x) {
+        if (Gdx.input.isKeyPressed(Keys.RIGHT)) {
+            andarFrente();
+        }
         if (Gdx.input.isKeyPressed(Keys.LEFT)) {
-            
+            andarTras();
         }
     }
 
@@ -31,13 +46,9 @@ public class PersonagemJogavel extends Personagem {
         }
     }
 
+    @Override
     public void controles() {
-        if (Gdx.input.isKeyPressed(Keys.RIGHT)) {
-            andarFrente();
-        }
-        if (Gdx.input.isKeyPressed(Keys.LEFT)) {
-            andarTras();
-        }
+        andar(velocidade);
         if (Gdx.input.isKeyJustPressed(Keys.Z)) {
             actionA();
         }

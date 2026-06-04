@@ -1,42 +1,49 @@
 package game.src;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import game.src.componentes.*;
+import game.src.componentes.externos.CameraDeJogo;
+import game.src.componentes.objetos.*;
 
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class LostVikings extends ApplicationAdapter {
-    PersonagemJogavel personagem1;
-    SpriteBatch batch;
-    OrthographicCamera camera;
+    private SpriteBatch batch;
+    private CameraDeJogo camera;
+    private ArrayList<PersonagemJogavel> personagens;
 
     @Override
     public void create() {
-        personagem1 = new PersonagemAtaque(100, 100, 3, "Vikings.png");
+        personagens = new ArrayList<PersonagemJogavel>();
+        personagens.add(new PersonagemSalto(400, 0, 3, "assets/Erik.gif"));
+        personagens.add(new PersonagemAtaque(200, 0, 3, "assets/Baelog.gif"));
+        personagens.add(new PersonagemEscudo(0, 0, 3, "assets/Olaf.gif"));
         batch = new SpriteBatch();
-        camera = new OrthographicCamera();
-        camera.setToOrtho(false, 800, 480);
+        camera = new CameraDeJogo(personagens);
     }
 
     @Override
     public void render() {
-        //Gdx.gl.glClearColor(0, 0, 0.2f, 1);
+        Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
+        camera.seguir();
 
 		batch.setProjectionMatrix(camera.combined);
 
 		batch.begin();
 
-        personagem1.draw(batch);
+        for (Personagem personagem : personagens) {
+            personagem.draw(batch);
+        }
         batch.end();
 
-        personagem1.controles();
-        
+        camera.controles();
+        personagens.get(camera.getJogadorControlado()).controles();
     }
 }
