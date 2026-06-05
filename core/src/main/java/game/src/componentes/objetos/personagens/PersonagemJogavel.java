@@ -13,7 +13,6 @@ public class PersonagemJogavel extends Personagem implements Controlador {
         velocidade = 150;
     }
 
-    @Override
     public void setSprite(String sprite) {
         super.setSprite(sprite);
         setRegion(7, 9, 32, 32);
@@ -24,22 +23,22 @@ public class PersonagemJogavel extends Personagem implements Controlador {
 
     @Override
     public void andar(float x) {
-        if (Gdx.input.isKeyPressed(Keys.RIGHT)) {
-            andarFrente();
+        if (Gdx.input.isKeyPressed(Keys.D)) {
+            andarDireita();
         }
-        if (Gdx.input.isKeyPressed(Keys.LEFT)) {
-            andarTras();
+        if (Gdx.input.isKeyPressed(Keys.A)) {
+            andarEsquerda();
         }
     }
 
-    private void andarFrente(){
+    private void andarDireita(){
         super.andar(velocidade);
         if(isFlipX()){
             flip(true, false);
         }
     }
 
-    private void andarTras(){
+    private void andarEsquerda(){
         super.andar(velocidade * -1);
         if (!isFlipX()) {
             flip(true, false);
@@ -49,17 +48,17 @@ public class PersonagemJogavel extends Personagem implements Controlador {
     @Override
     public void controles() {
         andar(velocidade);
-        if (Gdx.input.isKeyJustPressed(Keys.Z)) {
-            actionA();
+        if (Gdx.input.isKeyJustPressed(Keys.H)) {
+            actionY();
         }
-        if (Gdx.input.isKeyJustPressed(Keys.X)) {
+        if (Gdx.input.isKeyJustPressed(Keys.J)) {
             actionB();
         }
-        if (Gdx.input.isKeyJustPressed(Keys.A)) {
+        if (Gdx.input.isKeyJustPressed(Keys.K)) {
             actionX();
         }
-        if (Gdx.input.isKeyJustPressed(Keys.S)) {
-            actionY();
+        if (Gdx.input.isKeyJustPressed(Keys.L)) {
+            actionA();
         }
     }
 
