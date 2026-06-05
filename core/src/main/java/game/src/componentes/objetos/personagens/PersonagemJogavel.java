@@ -1,4 +1,4 @@
-package game.src.componentes.objetos;
+package game.src.componentes.objetos.personagens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;

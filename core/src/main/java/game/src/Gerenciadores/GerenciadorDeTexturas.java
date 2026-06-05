@@ -1,4 +1,4 @@
-package game.src.Gerenciadores;
+package game.src.gerenciadores;
 
 public class GerenciadorDeTexturas {
     

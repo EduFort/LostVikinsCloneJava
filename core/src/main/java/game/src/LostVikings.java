@@ -7,7 +7,11 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import game.src.componentes.externos.CameraDeJogo;
-import game.src.componentes.objetos.*;
+import game.src.componentes.objetos.personagens.Personagem;
+import game.src.componentes.objetos.personagens.PersonagemAtaque;
+import game.src.componentes.objetos.personagens.PersonagemEscudo;
+import game.src.componentes.objetos.personagens.PersonagemJogavel;
+import game.src.componentes.objetos.personagens.PersonagemSalto;
 
 import com.badlogic.gdx.graphics.GL20;
 
@@ -32,7 +36,7 @@ public class LostVikings extends ApplicationAdapter {
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
-        camera.seguir();
+        
 
 		batch.setProjectionMatrix(camera.combined);
 
@@ -43,6 +47,7 @@ public class LostVikings extends ApplicationAdapter {
         }
         batch.end();
 
+        camera.seguir();
         camera.controles();
         personagens.get(camera.getJogadorControlado()).controles();
     }
