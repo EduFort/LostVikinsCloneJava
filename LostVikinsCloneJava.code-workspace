@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "assets"
+		}
+	],
+	"settings": {
+		"java.project.sourcePaths": [
+			"assets"
+		],
+		"java.project.referencedLibraries": [],
+		"java.debug.settings.onBuildFailureProceed": true
+	}
+}
