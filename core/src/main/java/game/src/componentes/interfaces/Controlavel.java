@@ -1,5 +1,5 @@
 package game.src.componentes.interfaces;
 
-public interface Controlador {
+public interface Controlavel {
     public void controles();
 }

@@ -1,4 +1,4 @@
-package game.src.componentes.objetos.personagens;
+package game.src.componentes.Antigos.objetosAntigos.personagens;
 
 public class PersonagemAtaque extends PersonagemJogavel {
 

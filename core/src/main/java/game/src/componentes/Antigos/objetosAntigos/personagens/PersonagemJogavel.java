@@ -1,11 +1,11 @@
-package game.src.componentes.objetos.personagens;
+package game.src.componentes.Antigos.objetosAntigos.personagens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 
-import game.src.componentes.interfaces.Controlador;
+import game.src.componentes.interfaces.Controlavel;
 
-public class PersonagemJogavel extends Personagem implements Controlador {
+public class PersonagemJogavel extends Personagem implements Controlavel {
     float velocidade;
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite) {
@@ -48,33 +48,33 @@ public class PersonagemJogavel extends Personagem implements Controlador {
     @Override
     public void controles() {
         andar(velocidade);
-        if (Gdx.input.isKeyJustPressed(Keys.H)) {
-            actionY();
-        }
         if (Gdx.input.isKeyJustPressed(Keys.J)) {
-            actionB();
+            actionAcao1();
         }
         if (Gdx.input.isKeyJustPressed(Keys.K)) {
-            actionX();
+            actionAcao2();
         }
-        if (Gdx.input.isKeyJustPressed(Keys.L)) {
-            actionA();
+        if (Gdx.input.isKeyJustPressed(Keys.R)) {
+            actionUsar();
+        }
+        if (Gdx.input.isKeyJustPressed(Keys.ENTER)) {
+            actionConfirmar();  
         }
     }
 
-    protected void actionA() {
+    protected void actionConfirmar() {
         System.out.println("Action A");
     }
 
-    protected void actionB() {
+    protected void actionAcao1() {
         System.out.println("Action B");
     }
 
-    protected void actionX() {
+    protected void actionUsar() {
         System.out.println("Action X");
     }
 
-    protected void actionY() {
+    protected void actionAcao2() {
         System.out.println("Action Y");
     }
 }

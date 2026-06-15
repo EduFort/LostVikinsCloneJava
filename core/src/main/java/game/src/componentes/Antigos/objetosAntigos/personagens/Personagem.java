@@ -1,9 +1,9 @@
-package game.src.componentes.objetos.personagens;
+package game.src.componentes.Antigos.objetosAntigos.personagens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 
-import game.src.componentes.objetos.ObjetoColisivo;
+import game.src.componentes.Antigos.objetosAntigos.ObjetoColisivo;
 
 public class Personagem extends ObjetoColisivo {
     private int vidas;

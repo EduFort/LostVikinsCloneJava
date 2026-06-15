@@ -6,12 +6,12 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import game.src.componentes.Antigos.objetosAntigos.personagens.Personagem;
+import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemAtaque;
+import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemEscudo;
+import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemJogavel;
+import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemSalto;
 import game.src.componentes.externos.CameraDeJogo;
-import game.src.componentes.objetos.personagens.Personagem;
-import game.src.componentes.objetos.personagens.PersonagemAtaque;
-import game.src.componentes.objetos.personagens.PersonagemEscudo;
-import game.src.componentes.objetos.personagens.PersonagemJogavel;
-import game.src.componentes.objetos.personagens.PersonagemSalto;
 
 import com.badlogic.gdx.graphics.GL20;
 

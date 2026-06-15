@@ -6,10 +6,10 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 
-import game.src.componentes.interfaces.Controlador;
-import game.src.componentes.objetos.personagens.PersonagemJogavel;
+import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemJogavel;
+import game.src.componentes.interfaces.Controlavel;
 
-public class CameraDeJogo extends OrthographicCamera implements Controlador {
+public class CameraDeJogo extends OrthographicCamera implements Controlavel {
     
     private ArrayList<PersonagemJogavel> personagens;
 
