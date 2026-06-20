@@ -8,7 +8,7 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
 
-public abstract class ObjetoColisivo implements ObjetoDeJogo {
+public abstract class ObjetoColisivo implements ObjetoBidimensional {
     protected Body corpo;
     protected BodyDef defCorpo;
 

@@ -5,11 +5,15 @@ import java.util.ArrayList;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.math.Shape2D;
+import com.badlogic.gdx.math.Vector2;
 
-import game.src.componentes.Antigos.objetosAntigos.personagens.PersonagemJogavel;
 import game.src.componentes.interfaces.Controlavel;
+import game.src.componentes.interfaces.Movimentavel;
+import game.src.componentes.objetos.ObjetoBidimensional;
+import game.src.componentes.objetos.personagens.PersonagemJogavel;
 
-public class CameraDeJogo extends OrthographicCamera implements Controlavel {
+public class CameraDeJogo extends OrthographicCamera implements Controlavel, Movimentavel, Shape2D {
     
     private ArrayList<PersonagemJogavel> personagens;
 
@@ -18,21 +22,23 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel {
     private float velocidade;
 
     private boolean trocando;
+    private float passoX;
+    private float passoY;
 
     public CameraDeJogo(float viewportWidth, float viewportHeight, ArrayList<PersonagemJogavel> personagens) {
         super(viewportWidth, viewportHeight);
-        setToOrtho(false, 800, 480);
+        setToOrtho(false, 12.f, 9.f);
         this.personagens = personagens;
         jogadorControlado = 0;
         trocando = false;
-        velocidade = 100;
+        velocidade = 5f;
     }
 
     public CameraDeJogo(ArrayList<PersonagemJogavel> personagens) {
-        this(800, 480, personagens);
+        this(12.f, 9.f, personagens);
     }
 
-    public void seguir(){
+    public void seguir() {
         if(personagens == null){
             throw new NullPointerException("Array de personagens invalido");
         }
@@ -43,38 +49,60 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel {
             throw new IndexOutOfBoundsException(jogadorControlado);
         }
         PersonagemJogavel personagem = personagens.get(jogadorControlado);
-        position.set(personagem.getX() + personagem.getWidth() / 2, personagem.getY() + personagem.getHeight() / 2, 0);
+        position.set(personagem.getPosicao().x, personagem.getPosicao().y, 0);
     }
 
-    private void irParaPersonagem(int anterior){
+    @Override
+    public void movimentar(float multiplicador) {
+        if(trocando){
+            PersonagemJogavel personagem = personagens.get(jogadorControlado);
+            float deltaX = personagem.getPosicao().x - position.x;
+            float deltaY = personagem.getPosicao().y - position.y;
+            float passoAtualX = Math.signum(deltaX) * Math.min(Math.abs(passoX * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaX));
+            float passoAtualY = Math.signum(deltaY) * Math.min(Math.abs(passoY * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaY));
+
+            position.add(passoAtualX, passoAtualY, 0);
+            if(contains(personagem)){
+                trocando = false;
+            }
+        }
+    }
+
+    private void calculaDistancia(int anterior){
         PersonagemJogavel personagemAnterior = personagens.get(anterior);
         PersonagemJogavel proximoPersonagem = personagens.get(jogadorControlado);
 
-        double distanciaX = personagemAnterior.getX() - proximoPersonagem.getX();
-        double distanciaY = personagemAnterior.getOriginY() - proximoPersonagem.getY();
+        double distanciaX = personagemAnterior.getPosicao().x - proximoPersonagem.getPosicao().x;
+        double distanciaY = personagemAnterior.getPosicao().y - proximoPersonagem.getPosicao().y;
 
         double distancia = Math.sqrt(Math.pow(distanciaX, 2) + Math.pow(distanciaY, 2));
 
         double tempo = distancia / velocidade;
 
-        double passoX = distanciaX / tempo * Gdx.graphics.getDeltaTime();
-        double passoY = distanciaY / tempo * Gdx.graphics.getDeltaTime();
+        passoX = (float) (distanciaX / tempo * -1);
+        passoY = (float) (distanciaY / tempo * -1);
     }
 
     private void proximoJogador(){
         if(jogadorControlado < personagens.size()-1){
             jogadorControlado++;
+            calculaDistancia(jogadorControlado - 1);
         }else{
             jogadorControlado = 0;
+            calculaDistancia(personagens.size()-1);
         }
+        trocando = true;
     }
 
     private void jogadorAnterior(){
         if(jogadorControlado > 0){
             jogadorControlado --;
+            calculaDistancia(jogadorControlado + 1);
         }else{
             jogadorControlado = personagens.size()-1;
+            calculaDistancia(0);
         }
+        trocando = true;
     }
     
     @Override
@@ -85,6 +113,23 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel {
         if (Gdx.input.isKeyJustPressed(Keys.Q)) {
             jogadorAnterior();
         }
+    }
+
+    @Override
+    public boolean contains(Vector2 point) {
+        return Math.abs(this.position.x - point.x) < 0.01f && Math.abs(this.position.y - point.y) < 0.01f;
+    }
+
+    @Override
+    public boolean contains(float x, float y) {
+        return Math.abs(this.position.x - x) < 0.01f && Math.abs(this.position.y - y) < 0.01f;
+    }
+
+    public boolean contains(ObjetoBidimensional objeto) {
+        float objetoX = objeto.getPosicao().x;
+        float objetoY = objeto.getPosicao().y;
+
+        return Math.abs(this.position.x - objetoX) < 0.01f && Math.abs(this.position.y - objetoY) < 0.01f;
     }
 
     public int getJogadorControlado() {

@@ -1,5 +1,5 @@
 package game.src.componentes.interfaces;
 
 public interface Movimentavel {
-    public void movimentar();
+    public void movimentar(float multiplicador);
 }

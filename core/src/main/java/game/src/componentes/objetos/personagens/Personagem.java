@@ -11,11 +11,10 @@ import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Desenhavel;
-import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.interfaces.Sumivel;
 import game.src.componentes.objetos.ObjetoColisivo;
 
-public class Personagem extends ObjetoColisivo implements Desenhavel, Movimentavel, Sumivel{
+public class Personagem extends ObjetoColisivo implements Desenhavel, Sumivel{
     protected Sprite sprite;
     private int vidas;
 
@@ -26,9 +25,8 @@ public class Personagem extends ObjetoColisivo implements Desenhavel, Movimentav
     }
 
     public void setSprite(String sprite) {
-        // TODO Auto-generated method stub
+        this.sprite = new Sprite();
         this.sprite.setTexture( new Texture(Gdx.files.internal(sprite)));
-        this.sprite.setPosition(corpo.getPosition().x, corpo.getPosition().y);
     }
 
     public int getVidas() {
@@ -52,18 +50,26 @@ public class Personagem extends ObjetoColisivo implements Desenhavel, Movimentav
     @Override
     protected Shape defineFormato() {
         PolygonShape forma = new PolygonShape();
-        forma.setAsBox(2f, 2f);
+        forma.setAsBox(0.5f, 0.5f);
         return forma;
     }
 
     @Override
     public void desenhar(SpriteBatch batch) {
-        batch.draw(sprite, sprite.getX(), sprite.getY());
+        sprite.setPosition(
+            corpo.getPosition().x - sprite.getWidth() / 2f,
+            corpo.getPosition().y - sprite.getHeight() / 2f);
+        sprite.draw(batch);
     }
 
     @Override
-    public void movimentar() {
-        // TODO Auto-generated method stub
+    public float getAltura() {
+        return sprite.getHeight();
+    }
+
+    @Override
+    public float getLargura() {
+        return sprite.getWidth();
         
     }
 
