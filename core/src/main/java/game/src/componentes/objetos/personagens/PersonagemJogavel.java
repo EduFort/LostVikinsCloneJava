@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Controlavel;
 import game.src.componentes.interfaces.Movimentavel;
+import game.src.gerenciadores.FiltrosColisoes;
 
 public class PersonagemJogavel extends Personagem implements Controlavel, Movimentavel {
     private float velocidade;
@@ -29,21 +30,22 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         PolygonShape forma = new PolygonShape();
         forma.setAsBox(2f, 2f);
         defFixture.shape = forma;
+        defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
+        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.TERRENO_MOVEL);
 
         forma.dispose();
     }
 
     @Override
     public void movimentar(float multiplicador) {
+        setAnimacao("andando");
         if (multiplicador > 0) {
             if (corpo.getLinearVelocity().x < velocidade * multiplicador) {
                 corpo.applyForceToCenter(velocidade * multiplicador, 0, true);
-                sprite.setFlip(false, false);
             }
         } else{
             if (corpo.getLinearVelocity().x > velocidade * multiplicador) {
                 corpo.applyForceToCenter(velocidade * multiplicador, 0, true);
-                sprite.setFlip(true, false);
             }
         }
 
@@ -52,9 +54,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void controles() {
         if (Gdx.input.isKeyPressed(Keys.D)) {
+            viradoParaDireita = true;
             movimentar(1);
         }
         if (Gdx.input.isKeyPressed(Keys.A)) {
+            viradoParaDireita = false;
             movimentar(-1);
         }
         if (Gdx.input.isKeyJustPressed(Keys.J)) {
@@ -72,9 +76,8 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     @Override
-    public void setSprite(String sprite) {
-        super.setSprite(sprite);
-        this.sprite.setRegion(7, 9, 32, 32);
+    public void setSprite() {
+        super.setSprite();
         this.sprite.setSize(1.0f, 1.0f);
         this.sprite.setColor(1, 1, 1, 1);
         this.sprite.setOrigin(0, 0);

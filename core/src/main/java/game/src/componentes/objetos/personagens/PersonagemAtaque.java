@@ -8,5 +8,14 @@ public class PersonagemAtaque extends PersonagemJogavel {
         super(x, y, vidas, sprite, mundo);
     }
     
-    
+    @Override
+    public void setSprite() {
+        super.setSprite();
+    }
+
+    @Override
+    public void configurarAnimacoes() {
+        animacoes.adicionarAnimacao("parado", 8, 10, 2, 8f);
+        animacoes.adicionarAnimacao("andando", 13, 85, 8, 0.1f);
+    }
 }

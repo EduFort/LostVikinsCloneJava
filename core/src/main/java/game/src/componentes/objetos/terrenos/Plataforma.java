@@ -5,6 +5,8 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
 
+import game.src.gerenciadores.FiltrosColisoes;
+
 public class Plataforma extends Terreno{
 
     public Plataforma(float x, float y, World mundo) {
@@ -23,12 +25,13 @@ public class Plataforma extends Terreno{
 
     @Override
     protected void configuraFixture() {
-        // TODO Auto-generated method stub
         super.configuraFixture();
+
+        defFixture.filter.categoryBits = FiltrosColisoes.TERRENO;
+        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
     }
 
-    @Override
-    protected Shape defineFormato() {
+    @Override    protected Shape defineFormato() {
         PolygonShape forma = new PolygonShape();
         forma.setAsBox(200f, 0.5f);
         return forma;
