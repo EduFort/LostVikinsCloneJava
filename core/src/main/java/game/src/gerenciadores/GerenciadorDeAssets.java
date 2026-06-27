@@ -2,6 +2,8 @@ package game.src.gerenciadores;
 
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 
 public class GerenciadorDeAssets extends AssetManager{
 
@@ -19,11 +21,22 @@ public class GerenciadorDeAssets extends AssetManager{
     }
 
     public void loadTexture(String nome) {
-        super.load("assets/" + nome + ".png", Texture.class);
+        super.load(nome + ".png", Texture.class);
+    }
+
+    public void loadMap(String nome) {
+        if(super.getLoader(TiledMap.class) == null){
+            super.setLoader(TiledMap.class, new TmxMapLoader());
+        }
+        super.load(nome + ".tmx", TiledMap.class);
     }
 
     public Texture getTexture(String nome) {
-        return super.get("assets/" + nome + ".png", Texture.class);
+        return super.get(nome + ".png", Texture.class);
+    }
+
+    public TiledMap getMap(String nome) {
+        return super.get(nome + ".tmx", TiledMap.class);
     }
 
     public void dispose(){

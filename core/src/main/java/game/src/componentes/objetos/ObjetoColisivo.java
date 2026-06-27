@@ -20,8 +20,8 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
     }
 
     public ObjetoColisivo(Vector2 posicao, World mundo) {
-        configuraCorpo(posicao);
         configuraFixture();
+        configuraCorpo(posicao);
         criaCorpo(mundo);
     }
 
@@ -31,6 +31,10 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
 
     protected void configuraCorpo(Vector2 posicao) {
         defCorpo = new BodyDef();
+        
+        if (posicao == null) {
+            throw new IllegalStateException("Spawn não encontrado!");
+        }
         defCorpo.position.set(posicao);
     }
 

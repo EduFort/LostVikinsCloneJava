@@ -3,7 +3,6 @@ package game.src.componentes.objetos.personagens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Controlavel;
@@ -15,7 +14,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
-        this.velocidade = 4f;
+        this.velocidade = 16f;
     }
 
     @Override
@@ -27,13 +26,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     protected void configuraFixture() {
         super.configuraFixture();
-        PolygonShape forma = new PolygonShape();
-        forma.setAsBox(2f, 2f);
-        defFixture.shape = forma;
         defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
         defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.TERRENO_MOVEL);
 
-        forma.dispose();
     }
 
     @Override
@@ -78,7 +73,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setSprite() {
         super.setSprite();
-        this.sprite.setSize(1.0f, 1.0f);
+        this.sprite.setSize(2.0f, 2.0f);
         this.sprite.setColor(1, 1, 1, 1);
         this.sprite.setOrigin(0, 0);
     }

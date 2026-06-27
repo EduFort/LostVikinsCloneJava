@@ -19,6 +19,7 @@ import game.src.componentes.objetos.personagens.PersonagemSalto;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
 import game.src.gerenciadores.GerenciadorDeAssets;
+import game.src.gerenciadores.GerenciadorMapa;
 
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all
@@ -32,6 +33,8 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<PersonagemJogavel> personagens;
     private ArrayList<Terreno> terrenos;
 
+    Box2DDebugRenderer debugRenderer;
+
     private float tempoDeEstado;
 
     @Override
@@ -40,52 +43,60 @@ public class LostVikings extends ApplicationAdapter {
         personagens = new ArrayList<PersonagemJogavel>();
 
         carregaRecursos();
-        personagens.add(new PersonagemSalto(0, 0, 3, "Erik", mundo));
-        personagens.add(new PersonagemAtaque(-2.f, 0, 3, "Baleog", mundo));
-        personagens.add(new PersonagemEscudo(-4.f, 0, 3, "Olaf", mundo));
+        GerenciadorMapa.getInstancia().carregaMapa("mapa");
+        GerenciadorMapa.getInstancia().setMapaAtual("mapa");
+
+        personagens.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
+        personagens.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
+        personagens.add(new PersonagemEscudo(4.f, 22.5f, 3, "Olaf", mundo));
 
         terrenos = new ArrayList<Terreno>();
-        terrenos.add(new Plataforma(0, -2, mundo));
+        terrenos.add(new Plataforma(0, 3, mundo));
         batch = new SpriteBatch();
         camera = new CameraDeJogo(personagens);
+
+        debugRenderer = new Box2DDebugRenderer();
 
         tempoDeEstado = 0f;
     }
 
     @Override
     public void render() {
-        tempoDeEstado += Gdx.graphics.getDeltaTime();
 
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
 
-        Box2DDebugRenderer debugRenderer = new Box2DDebugRenderer();
+        GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
 
-        debugRenderer.render(mundo, camera.combined);
-
+        
+        GerenciadorMapa.getInstancia().getMapaAtual().renderizar();
         batch.setProjectionMatrix(camera.combined);
+        //debugRenderer.render(mundo, camera.combined);
 
         batch.begin();
 
         for (Personagem personagem : personagens) {
             personagem.desenhar(batch, tempoDeEstado);
         }
+
         batch.end();
 
         if (!camera.isTrocando()) {
             camera.seguir();
             personagens.get(camera.getJogadorControlado()).controles();
-        }else{
+        } else {
             camera.movimentar(1);
         }
 
         camera.controles();
 
         mundo.step(1 / 60f, 6, 2);
+        tempoDeEstado += Gdx.graphics.getDeltaTime();
     }
 
     private void carregaRecursos() {
+        GerenciadorDeAssets.getInstancia().loadMap("mapa");
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");

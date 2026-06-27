@@ -11,10 +11,11 @@ import com.badlogic.gdx.math.Vector2;
 import game.src.componentes.interfaces.Controlavel;
 import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.ObjetoBidimensional;
+import game.src.componentes.objetos.ObjetoDeJogo;
 import game.src.componentes.objetos.personagens.PersonagemJogavel;
 
-public class CameraDeJogo extends OrthographicCamera implements Controlavel, Movimentavel, Shape2D {
-    
+public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Controlavel, Movimentavel, Shape2D {
+
     private ArrayList<PersonagemJogavel> personagens;
 
     private int jogadorControlado;
@@ -27,7 +28,7 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel, Mov
 
     public CameraDeJogo(float viewportWidth, float viewportHeight, ArrayList<PersonagemJogavel> personagens) {
         super(viewportWidth, viewportHeight);
-        setToOrtho(false, 12.f, 9.f);
+        setToOrtho(false, viewportWidth, viewportHeight);
         this.personagens = personagens;
         jogadorControlado = 0;
         trocando = false;
@@ -35,40 +36,53 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel, Mov
     }
 
     public CameraDeJogo(ArrayList<PersonagemJogavel> personagens) {
-        this(12.f, 9.f, personagens);
+        this(16f, 12.f, personagens);
     }
 
     public void seguir() {
-        if(personagens == null){
+        if (personagens == null) {
             throw new NullPointerException("Array de personagens invalido");
         }
-        if(personagens.isEmpty()){
+        if (personagens.isEmpty()) {
             throw new ArrayStoreException("Nenhum Personagem valido");
         }
-        if((jogadorControlado < 0) || (jogadorControlado > personagens.size())){
+        if ((jogadorControlado < 0) || (jogadorControlado > personagens.size() - 1)) {
             throw new IndexOutOfBoundsException(jogadorControlado);
         }
         PersonagemJogavel personagem = personagens.get(jogadorControlado);
-        position.set(personagem.getPosicao().x, personagem.getPosicao().y, 0);
+        if (personagem.getPosicao().x < this.viewportWidth / 2) {
+            if (personagem.getPosicao().y < this.viewportHeight / 2) {
+                position.set(this.viewportWidth / 2, this.viewportHeight / 2, 0);
+            }else {
+                position.set(this.viewportWidth / 2, personagem.getPosicao().y, 0);
+            }
+        } else if (personagem.getPosicao().y < this.viewportHeight / 2) {
+            position.set(personagem.getPosicao().x, this.viewportHeight / 2, 0);
+        }else {
+            position.set(personagem.getPosicao().x, personagem.getPosicao().y, 0);
+        }
+        
     }
 
     @Override
     public void movimentar(float multiplicador) {
-        if(trocando){
+        if (trocando) {
             PersonagemJogavel personagem = personagens.get(jogadorControlado);
             float deltaX = personagem.getPosicao().x - position.x;
             float deltaY = personagem.getPosicao().y - position.y;
-            float passoAtualX = Math.signum(deltaX) * Math.min(Math.abs(passoX * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaX));
-            float passoAtualY = Math.signum(deltaY) * Math.min(Math.abs(passoY * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaY));
+            float passoAtualX = Math.signum(deltaX)
+                    * Math.min(Math.abs(passoX * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaX));
+            float passoAtualY = Math.signum(deltaY)
+                    * Math.min(Math.abs(passoY * Gdx.graphics.getDeltaTime() * multiplicador), Math.abs(deltaY));
 
             position.add(passoAtualX, passoAtualY, 0);
-            if(contains(personagem)){
+            if (contains(personagem)) {
                 trocando = false;
             }
         }
     }
 
-    private void calculaDistancia(int anterior){
+    private void calculaDistancia(int anterior) {
         PersonagemJogavel personagemAnterior = personagens.get(anterior);
         PersonagemJogavel proximoPersonagem = personagens.get(jogadorControlado);
 
@@ -79,34 +93,39 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel, Mov
 
         double tempo = distancia / velocidade;
 
+        if (tempo == 0) {
+            passoX = 0;
+            passoY = 0;
+            return;
+        }
         passoX = (float) (distanciaX / tempo * -1);
         passoY = (float) (distanciaY / tempo * -1);
     }
 
-    private void proximoJogador(){
-        if(jogadorControlado < personagens.size()-1){
+    private void proximoJogador() {
+        if (jogadorControlado < personagens.size() - 1) {
             jogadorControlado++;
             calculaDistancia(jogadorControlado - 1);
-        }else{
+        } else {
             jogadorControlado = 0;
-            calculaDistancia(personagens.size()-1);
+            calculaDistancia(personagens.size() - 1);
         }
         trocando = true;
     }
 
-    private void jogadorAnterior(){
-        if(jogadorControlado > 0){
-            jogadorControlado --;
+    private void jogadorAnterior() {
+        if (jogadorControlado > 0) {
+            jogadorControlado--;
             calculaDistancia(jogadorControlado + 1);
-        }else{
-            jogadorControlado = personagens.size()-1;
+        } else {
+            jogadorControlado = personagens.size() - 1;
             calculaDistancia(0);
         }
         trocando = true;
     }
-    
+
     @Override
-    public void controles(){
+    public void controles() {
         if (Gdx.input.isKeyJustPressed(Keys.E)) {
             proximoJogador();
         }
@@ -130,6 +149,11 @@ public class CameraDeJogo extends OrthographicCamera implements Controlavel, Mov
         float objetoY = objeto.getPosicao().y;
 
         return Math.abs(this.position.x - objetoX) < 0.01f && Math.abs(this.position.y - objetoY) < 0.01f;
+    }
+
+    @Override
+    public Vector2 getPosicao() {
+        return new Vector2(position.x, position.y);
     }
 
     public int getJogadorControlado() {

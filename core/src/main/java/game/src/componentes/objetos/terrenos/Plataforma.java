@@ -1,11 +1,11 @@
 package game.src.componentes.objetos.terrenos;
 
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.gerenciadores.FiltrosColisoes;
+import game.src.gerenciadores.GerenciadorMapa;
 
 public class Plataforma extends Terreno{
 
@@ -19,7 +19,6 @@ public class Plataforma extends Terreno{
 
     @Override
     protected void configuraCorpo(Vector2 posicao) {
-        // TODO Auto-generated method stub
         super.configuraCorpo(posicao);
     }
 
@@ -31,10 +30,9 @@ public class Plataforma extends Terreno{
         defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
     }
 
-    @Override    protected Shape defineFormato() {
-        PolygonShape forma = new PolygonShape();
-        forma.setAsBox(200f, 0.5f);
-        return forma;
+    @Override    
+    protected Shape defineFormato() {
+        return GerenciadorMapa.getInstancia().getMapaAtual().getFormatoColisao();
     }
 
     @Override

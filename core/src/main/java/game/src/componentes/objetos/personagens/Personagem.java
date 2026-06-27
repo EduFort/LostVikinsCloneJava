@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.BodyDef;
 import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.Shape;
@@ -14,6 +15,7 @@ import game.src.componentes.interfaces.Animado;
 import game.src.componentes.interfaces.Sumivel;
 import game.src.componentes.objetos.ObjetoColisivo;
 import game.src.gerenciadores.GerenciadorAnimacoes;
+import game.src.gerenciadores.GerenciadorMapa;
 
 public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected GerenciadorAnimacoes animacoes;
@@ -29,6 +31,12 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         this.animacoes = new GerenciadorAnimacoes(Sprite);
         configurarAnimacoes();
         setAnimacao("parado");
+        GerenciadorMapa.getInstancia().getMapaAtual().getSpawn(this.getClass().getSimpleName());
+    }
+
+    public Personagem(int vidas, String Sprite, World mundo) {
+        Vector2 posicao = new Vector2();
+        this(posicao.x, posicao.y, vidas, Sprite, mundo);
     }
 
     @Override
@@ -41,14 +49,20 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     @Override
     protected void configuraCorpo(Vector2 posicao) {
-        super.configuraCorpo(posicao);
+        defCorpo = new BodyDef();
+        posicao = GerenciadorMapa.getInstancia().getMapaAtual().getSpawn(this.getClass().getSimpleName());
+
+        if (posicao == null) {
+            throw new IllegalStateException("Spawn não encontrado!");
+        }
+        defCorpo.position.set(posicao);
         defCorpo.type = BodyType.DynamicBody;
     }
 
     @Override
     protected Shape defineFormato() {
         PolygonShape forma = new PolygonShape();
-        forma.setAsBox(0.5f, 0.5f);
+        forma.setAsBox(1f, 1f);
         return forma;
     }
 
@@ -99,7 +113,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     @Override
     public void desenhar(SpriteBatch batch, float tempoDeEstado) {
-        if(corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3) {
+        if (corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3) {
             setAnimacao("parado");
         }
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);
