@@ -62,7 +62,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     @Override
     protected Shape defineFormato() {
         PolygonShape forma = new PolygonShape();
-        forma.setAsBox(1f, 1f);
+        forma.setAsBox(0.99f, 0.98f);
         return forma;
     }
 

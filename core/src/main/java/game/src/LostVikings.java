@@ -53,7 +53,7 @@ public class LostVikings extends ApplicationAdapter {
         personagens.add(new PersonagemEscudo(4.f, 22.5f, 3, "Olaf", mundo));
 
         terrenos = new ArrayList<Terreno>();
-        terrenos.add(new Plataforma(0, 3, mundo));
+        terrenos.add(new Plataforma(0, 0, mundo));
         batch = new SpriteBatch();
         camera = new CameraDeJogo(personagens);
 

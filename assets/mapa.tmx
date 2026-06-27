@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.0.2685" orientation="orthogonal" renderorder="right-down" width="40" height="40" tilewidth="16" tileheight="16" infinite="0" nextobjectid="55">
+<map version="1.0" tiledversion="1.0.2685" orientation="orthogonal" renderorder="right-down" width="40" height="40" tilewidth="16" tileheight="16" infinite="0" nextobjectid="62">
  <tileset firstgid="1" source="tiles2.tsx"/>
  <tileset firstgid="401" source="tiles1.tsx"/>
  <layer name="Fundo" width="40" height="40">
@@ -179,15 +179,15 @@
 </data>
  </layer>
  <objectgroup name="Spawns">
-  <object id="44" name="PersonagemSalto" type="Spawn" x="32" y="576" width="16" height="16"/>
   <object id="45" name="TiroInimigo" type="Spawn" x="256" y="320" width="16" height="16"/>
   <object id="46" name="PersonagemEscudo" type="Spawn" x="64" y="288" width="16" height="16"/>
   <object id="48" name="PersonagemAtaque" type="Spawn" x="432" y="336" width="16" height="16"/>
   <object id="49" name="Inimigo1" type="Spawn" x="320" y="336" width="16" height="16"/>
+  <object id="61" name="PersonagemSalto" x="32" y="576" width="16" height="16"/>
  </objectgroup>
  <objectgroup name="Colisoes">
-  <object id="32" name="ColisoesMapa" type="Corpo" x="0" y="592">
-   <polyline points="0,0 96,0 96,48 176,48 176,0 256,0 256,-144 416,-144 416,-224 336,-224 336,-240 480,-240 480,-400 384,-400 384,-272 368,-272 368,-400 288,-400 288,-240 304,-240 304,-224 176,-224 176,-240 240,-240 240,-288 272,-320 272,-400 48,-400 48,-288 96,-288 96,-272 48,-272 48,-240 144,-240 144,-224 48,-224 48,-144 224,-144 224,-112 0,-112 0,0"/>
+  <object id="57" name="ColisoesMapa" x="0" y="640">
+   <polyline points="0,0 0,-48 96,-48 96,0 176,0 176,-48 256,-48 256,-192 416,-192 416,-272 336,-272 336,-288 480,-288 480,-448 384,-448 384,-320 368,-320 368,-448 288,-448 288,-288 304,-288 304,-272 176,-272 176,-288 240,-288 240,-336 272,-368 272,-448 48,-448 48,-336 96,-336 96,-320 64,-320 48,-320 48,-288 144,-288 144,-272 48,-272 48,-192 224,-192 224,-160 0,-160 0,-48"/>
   </object>
  </objectgroup>
  <objectgroup name="Interacoes">
