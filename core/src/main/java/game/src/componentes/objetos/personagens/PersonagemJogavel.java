@@ -74,6 +74,10 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3) && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
             setAnimacao("andando");
         }
+
+        if (corpo.getLinearVelocity().y < -0.1f) {
+            setAnimacao("caindo");
+        }
     }
     @Override
     public void setSprite() {

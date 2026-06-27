@@ -35,10 +35,7 @@ public class PersonagemSalto extends PersonagemJogavel {
             if (corpo.getLinearVelocity().y > 0.1f) {
                 setAnimacao("pulando");
             }
-
-            if (corpo.getLinearVelocity().y < -0.1f) {
-                setAnimacao("caindo");
-            }
+            
         } else {
             if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3) && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
                 setAnimacao("correndo");
