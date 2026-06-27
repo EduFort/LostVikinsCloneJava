@@ -1,23 +1,13 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {
             "type": "java",
-            "name": "Lwjgl3Launcher",
+            "name": "Rodar Jogo (VSCode Play)",
             "request": "launch",
             "mainClass": "game.src.lwjgl3.Lwjgl3Launcher",
-            "projectName": "LostVikingsCloneJava-lwjgl3"
-        },
-
-        {
-            "type": "java",
-            "name": "Lwjgl3Launcher",
-            "request": "launch",
-            "mainClass": "game.src.lwjgl3.Lwjgl3Launcher",
-            "projectName": "lwjgl3"
+            "projectName": "lwjgl3",
+            "cwd": "${workspaceFolder}/assets"
         }
     ]
 }

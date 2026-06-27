@@ -85,9 +85,23 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
     private void calculaDistancia(int anterior) {
         PersonagemJogavel personagemAnterior = personagens.get(anterior);
         PersonagemJogavel proximoPersonagem = personagens.get(jogadorControlado);
-
-        double distanciaX = personagemAnterior.getPosicao().x - proximoPersonagem.getPosicao().x;
-        double distanciaY = personagemAnterior.getPosicao().y - proximoPersonagem.getPosicao().y;
+        
+        Vector2 posicaoAnterior = personagemAnterior.getPosicao();
+        Vector2 posicaoProximo = proximoPersonagem.getPosicao();
+        if(posicaoAnterior.x < this.viewportWidth / 2) {
+            posicaoAnterior.x = this.viewportWidth / 2;
+        }
+        if(posicaoAnterior.y < this.viewportHeight / 2) {
+            posicaoAnterior.y = this.viewportHeight / 2;
+        }
+        if(posicaoProximo.x < this.viewportWidth / 2) {
+            posicaoProximo.x = this.viewportWidth / 2;
+        }
+        if(posicaoProximo.y < this.viewportHeight / 2) {
+            posicaoProximo.y = this.viewportHeight / 2;
+        }
+        double distanciaX = posicaoAnterior.x - posicaoProximo.x;
+        double distanciaY = posicaoAnterior.y - posicaoProximo.y;
 
         double distancia = Math.sqrt(Math.pow(distanciaX, 2) + Math.pow(distanciaY, 2));
 
@@ -148,7 +162,17 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
         float objetoX = objeto.getPosicao().x;
         float objetoY = objeto.getPosicao().y;
 
-        return Math.abs(this.position.x - objetoX) < 0.01f && Math.abs(this.position.y - objetoY) < 0.01f;
+        float margemX = 0.1f;
+        if(objetoX < this.viewportWidth / 2){
+            margemX = Math.abs((objetoX - objeto.getLargura()) - (this.viewportWidth / 2));
+        }
+
+        float margemY = 0.1f;
+        if(objetoY < this.viewportHeight / 2){
+            margemY = Math.abs((objetoY - objeto.getAltura()) - (this.viewportHeight / 2));
+        }
+
+        return (Math.abs(this.position.x - objetoX) < margemX) && (Math.abs(this.position.y - objetoY) < margemY);
     }
 
     @Override

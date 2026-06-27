@@ -18,9 +18,4 @@ public class PersonagemSalto extends PersonagemJogavel {
         animacoes.adicionarAnimacao("andando", 6, 115, 8, 0.1f);
         animacoes.adicionarAnimacao("pulando", 6, 211, 4, 0.5f);
     }
-    
-    @Override
-    public void acaoDePersonagem1(){
-        setAnimacao("pulando");
-    }
 }
