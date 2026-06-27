@@ -33,7 +33,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     @Override
     public void movimentar(float multiplicador) {
-        setAnimacao("andando");
         if (multiplicador > 0) {
             if (corpo.getLinearVelocity().x < velocidade * multiplicador) {
                 corpo.applyForceToCenter(velocidade * multiplicador, 0, true);
@@ -43,7 +42,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
                 corpo.applyForceToCenter(velocidade * multiplicador, 0, true);
             }
         }
-
     }
 
     @Override
@@ -70,6 +68,13 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         }
     }
 
+    @Override
+    public void setAnimacaoAtual() {
+        super.setAnimacaoAtual();
+        if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3) && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
+            setAnimacao("andando");
+        }
+    }
     @Override
     public void setSprite() {
         super.setSprite();

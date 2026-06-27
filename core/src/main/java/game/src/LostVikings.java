@@ -72,7 +72,7 @@ public class LostVikings extends ApplicationAdapter {
         
         GerenciadorMapa.getInstancia().getMapaAtual().renderizar();
         batch.setProjectionMatrix(camera.combined);
-        //debugRenderer.render(mundo, camera.combined);
+        debugRenderer.render(mundo, camera.combined);
 
         batch.begin();
 
