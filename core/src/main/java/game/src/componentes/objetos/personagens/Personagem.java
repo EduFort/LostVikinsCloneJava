@@ -19,7 +19,7 @@ import game.src.gerenciadores.GerenciadorMapa;
 
 public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected GerenciadorAnimacoes animacoes;
-    private Animation<TextureRegion> animacaoAtual;
+    protected Animation<TextureRegion> animacaoAtual;
     protected Sprite sprite;
     private int vidas;
     protected boolean viradoParaDireita = true;
@@ -113,15 +113,20 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     @Override
     public void desenhar(SpriteBatch batch, float tempoDeEstado) {
-        if (corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3) {
-            setAnimacao("parado");
-        }
+        setAnimacaoAtual();
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);
         sprite.setRegion(frameAtual);
         sprite.setFlip(!viradoParaDireita, false);
         sprite.setPosition(corpo.getPosition().x - sprite.getWidth() / 2,
                 corpo.getPosition().y - sprite.getHeight() / 2);
         sprite.draw(batch);
+    }
+
+    public void setAnimacaoAtual() {
+        if (corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3
+                && corpo.getLinearVelocity().y == 0) {
+            setAnimacao("parado");
+        }
     }
 
     @Override
