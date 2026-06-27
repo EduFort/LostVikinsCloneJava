@@ -33,6 +33,8 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<PersonagemJogavel> personagens;
     private ArrayList<Terreno> terrenos;
 
+    private String nomeMapa = "mapa";
+
     Box2DDebugRenderer debugRenderer;
 
     private float tempoDeEstado;
@@ -43,15 +45,15 @@ public class LostVikings extends ApplicationAdapter {
         personagens = new ArrayList<PersonagemJogavel>();
 
         carregaRecursos();
-        GerenciadorMapa.getInstancia().carregaMapa("mapa");
-        GerenciadorMapa.getInstancia().setMapaAtual("mapa");
+        GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
+        GerenciadorMapa.getInstancia().setMapaAtual(nomeMapa);
 
         personagens.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
         personagens.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
         personagens.add(new PersonagemEscudo(4.f, 22.5f, 3, "Olaf", mundo));
 
         terrenos = new ArrayList<Terreno>();
-        terrenos.add(new Plataforma(0, 3, mundo));
+        terrenos.add(new Plataforma(0, 0, mundo));
         batch = new SpriteBatch();
         camera = new CameraDeJogo(personagens);
 
@@ -72,7 +74,7 @@ public class LostVikings extends ApplicationAdapter {
         
         GerenciadorMapa.getInstancia().getMapaAtual().renderizar();
         batch.setProjectionMatrix(camera.combined);
-        //debugRenderer.render(mundo, camera.combined);
+        debugRenderer.render(mundo, camera.combined);
 
         batch.begin();
 
@@ -96,7 +98,7 @@ public class LostVikings extends ApplicationAdapter {
     }
 
     private void carregaRecursos() {
-        GerenciadorDeAssets.getInstancia().loadMap("mapa");
+        GerenciadorDeAssets.getInstancia().loadMap(nomeMapa);
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");
