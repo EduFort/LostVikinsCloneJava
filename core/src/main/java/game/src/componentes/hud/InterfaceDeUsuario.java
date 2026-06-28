@@ -1,5 +1,6 @@
 package game.src.componentes.hud;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -15,7 +16,7 @@ public class InterfaceDeUsuario implements Disposable {
     private Table table;
 
     public InterfaceDeUsuario(SpriteBatch sb) {
-        this.viewport = new FitViewport(640, 480, new OrthographicCamera());
+        this.viewport = new FitViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), new OrthographicCamera());
         this.stage = new Stage(viewport, sb);
 
         this.table = new Table();

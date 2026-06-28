@@ -25,6 +25,7 @@ import game.src.componentes.objetos.personagens.inimigos.Inimigo;
 import game.src.componentes.objetos.personagens.inimigos.Mumia;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
+import game.src.componentes.telas.TelaInicial;
 import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.gerenciadores.GerenciadorMapa;
@@ -41,6 +42,7 @@ public class LostVikings extends ApplicationAdapter {
     private CameraDeJogo camera;
     private InterfaceDeUsuario hud;
     private ArrayList<PersonagemJogavel> personagensJogaveis;
+    private TelaInicial telaInicial;
     private ArrayList<Inimigo> inimigos;
     private ArrayList<Personagem> personagens;
     private ArrayList<Terreno> terrenos;
@@ -56,8 +58,20 @@ public class LostVikings extends ApplicationAdapter {
     private float tempoDeEstado;
     Music somDeFundo;
 
+    private enum EstadoJogo {
+        INICIO, JOGANDO, FINAL
+    }
+
+    private EstadoJogo estadoAtual = EstadoJogo.INICIO;
+
     @Override
     public void create() {
+        batch = new SpriteBatch();
+        carregaRecursos();
+        telaInicial = new TelaInicial(batch);
+    }
+
+    private void iniciarGameplay() {
         mundo = new World(new Vector2(0, -10), true);
         mundo.setContactListener(new EscutadorContatos());
         personagensJogaveis = new ArrayList<PersonagemJogavel>();
@@ -66,7 +80,6 @@ public class LostVikings extends ApplicationAdapter {
         objetosDeJogo = new ArrayList<ObjetoDeJogo>();
         desenhaveis = new ArrayList<Desenhavel>();
 
-        carregaRecursos();
         GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
         GerenciadorMapa.getInstancia().setMapaAtual(nomeMapa);
         escadas = GerenciadorMapa.getInstancia().getMapaAtual().criaEscadas(mundo);
@@ -93,17 +106,20 @@ public class LostVikings extends ApplicationAdapter {
         camera = new CameraDeJogo(personagensJogaveis);
 
         hud = new InterfaceDeUsuario(batch);
-
         debugRenderer = new Box2DDebugRenderer();
 
         for (Escada escada : escadas) {
             GerenciadorInterativos.getInstancia().adicionarEscada(escada);
         }
         tempoDeEstado = 0f;
+
         somDeFundo = GerenciadorDeAssets.getInstancia().getMusic("MusicaDeFundo");
         somDeFundo.setLooping(true);
         somDeFundo.setVolume(0.3f);
         somDeFundo.play();
+
+        estadoAtual = EstadoJogo.JOGANDO;
+
     }
 
     @Override
@@ -111,6 +127,18 @@ public class LostVikings extends ApplicationAdapter {
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        if (estadoAtual == EstadoJogo.INICIO) {
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
+                iniciarGameplay();
+            }
+            telaInicial.desenhar(Gdx.graphics.getDeltaTime());
+
+        } else if (estadoAtual == EstadoJogo.JOGANDO) {
+            gameplay();
+        }
+    }
+
+    public void gameplay() {
         if (!camera.isTrocando()) {
             camera.seguir();
             personagensJogaveis.get(camera.getJogadorControlado()).controles();
@@ -129,7 +157,7 @@ public class LostVikings extends ApplicationAdapter {
         camera.update();
 
         for (int i = 0; i < personagens.size(); i++) {
-            hud.atualizarVidaDisponivel(i, personagens.get(i).getVidas()); 
+            hud.atualizarVidaDisponivel(i, personagens.get(i).getVidas());
         }
 
         GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
@@ -151,14 +179,20 @@ public class LostVikings extends ApplicationAdapter {
 
     @Override
     public void resize(int width, int height) {
-        hud.redimensionar(width, height);
+        if(hud!=null) {
+            hud.redimensionar(width, height);
+        }
     }
 
     @Override
     public void dispose() {
         batch.dispose();
-        mundo.dispose();
-        debugRenderer.dispose();
+        if (mundo != null) {
+            mundo.dispose();
+        }
+        if (debugRenderer != null) {
+            debugRenderer.dispose();
+        }
         for (ObjetoDeJogo objeto : objetosDeJogo) {
             objeto.dispose();
         }
@@ -174,6 +208,7 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");
         GerenciadorDeAssets.getInstancia().loadTexture("Mumia");
         GerenciadorDeAssets.getInstancia().loadTexture("HUD");
+        GerenciadorDeAssets.getInstancia().loadTexture("Fundo");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
     }
