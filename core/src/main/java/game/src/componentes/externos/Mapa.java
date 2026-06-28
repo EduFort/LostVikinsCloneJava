@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
-import com.badlogic.gdx.maps.MapProperties;
 import com.badlogic.gdx.maps.objects.PolylineMapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -47,8 +46,10 @@ public class Mapa{
                 Vector2 posicao = new Vector2();
                 posicao = retanguloObjeto.getRectangle().getCenter(posicao);
                 posicao.scl(1 / 16f);
+                posicao.x += 0.5f;
+                posicao.y += 0.5f;
                 spawns.put(objeto.getName().trim(), posicao);
-                //System.out.println("Spawn carregado: " + objeto.getName() + " -> " + posicao);
+                
             }
         }
     }

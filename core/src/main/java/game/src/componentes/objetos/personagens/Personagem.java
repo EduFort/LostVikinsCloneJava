@@ -125,7 +125,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     public void setAnimacaoAtual() {
         if (corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3
-                && corpo.getLinearVelocity().y == 0) {
+                && corpo.getLinearVelocity().y <= 0.3) {
             setAnimacao("parado");
         }
     }

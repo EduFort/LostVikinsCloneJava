@@ -5,7 +5,6 @@ import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.World;
 
-import game.src.componentes.interfaces.Clicavel;
 import game.src.componentes.interfaces.Controlavel;
 import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.interativos.Escada;
@@ -26,7 +25,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     protected void configuraCorpo(Vector2 posicao) {
         super.configuraCorpo(posicao);
-
     }
 
     @Override

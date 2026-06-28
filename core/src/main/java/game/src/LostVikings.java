@@ -12,13 +12,14 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
-import game.src.componentes.interfaces.Clicavel;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.componentes.objetos.personagens.PersonagemAtaque;
 import game.src.componentes.objetos.personagens.PersonagemEscudo;
 import game.src.componentes.objetos.personagens.PersonagemJogavel;
 import game.src.componentes.objetos.personagens.PersonagemSalto;
+import game.src.componentes.objetos.personagens.inimigos.Inimigo;
+import game.src.componentes.objetos.personagens.inimigos.Mumia;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
 import game.src.gerenciadores.GerenciadorDeAssets;
@@ -35,6 +36,7 @@ public class LostVikings extends ApplicationAdapter {
     private SpriteBatch batch;
     private CameraDeJogo camera;
     private ArrayList<PersonagemJogavel> personagens;
+    private ArrayList<Inimigo> inimigos;
     private ArrayList<Terreno> terrenos;
     private ArrayList<Escada> escadas;
 
@@ -49,6 +51,7 @@ public class LostVikings extends ApplicationAdapter {
     public void create() {
         mundo = new World(new Vector2(0, -10), true);
         personagens = new ArrayList<PersonagemJogavel>();
+        inimigos = new ArrayList<Inimigo>();
 
         carregaRecursos();
         GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
@@ -58,6 +61,8 @@ public class LostVikings extends ApplicationAdapter {
         personagens.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
         personagens.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
         personagens.add(new PersonagemEscudo(4.f, 22.5f, 3, "Olaf", mundo));
+
+        inimigos.add(new Mumia(1, "Mumia", mundo));
 
         terrenos = new ArrayList<Terreno>();
         terrenos.add(new Plataforma(0, 0, mundo));
@@ -94,6 +99,9 @@ public class LostVikings extends ApplicationAdapter {
         for (Personagem personagem : personagens) {
             personagem.desenhar(batch, tempoDeEstado);
         }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.desenhar(batch, tempoDeEstado);;
+        }
 
         batch.end();
 
@@ -102,6 +110,9 @@ public class LostVikings extends ApplicationAdapter {
             personagens.get(camera.getJogadorControlado()).controles();
         } else {
             camera.movimentar(1);
+        }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.atualizar();
         }
 
         camera.controles();
@@ -121,6 +132,9 @@ public class LostVikings extends ApplicationAdapter {
         for (Terreno plataforma : terrenos) {
             plataforma.dispose();
         }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.dispose();
+        }
         camera.dispose();
     }
 
@@ -129,11 +143,12 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");
+        GerenciadorDeAssets.getInstancia().loadTexture("Mumia");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
     }
 
-    private void carregaSons(){
+    private void carregaSons() {
         GerenciadorDeAssets.getInstancia().loadMusic("MusicaDeFundo");
         GerenciadorDeAssets.getInstancia().loadMusic("anda");
         GerenciadorDeAssets.getInstancia().loadSound("acertoNoInimigo");
