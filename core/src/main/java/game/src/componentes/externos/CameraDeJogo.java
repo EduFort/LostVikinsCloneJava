@@ -83,23 +83,17 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
     }
 
     private void calculaDistancia(int anterior) {
-        PersonagemJogavel personagemAnterior = personagens.get(anterior);
         PersonagemJogavel proximoPersonagem = personagens.get(jogadorControlado);
         
-        Vector2 posicaoAnterior = personagemAnterior.getPosicao();
+        Vector2 posicaoAnterior = this.getPosicao();
         Vector2 posicaoProximo = proximoPersonagem.getPosicao();
-        if(posicaoAnterior.x < this.viewportWidth / 2) {
-            posicaoAnterior.x = this.viewportWidth / 2;
-        }
-        if(posicaoAnterior.y < this.viewportHeight / 2) {
-            posicaoAnterior.y = this.viewportHeight / 2;
-        }
         if(posicaoProximo.x < this.viewportWidth / 2) {
             posicaoProximo.x = this.viewportWidth / 2;
         }
         if(posicaoProximo.y < this.viewportHeight / 2) {
             posicaoProximo.y = this.viewportHeight / 2;
         }
+
         double distanciaX = posicaoAnterior.x - posicaoProximo.x;
         double distanciaY = posicaoAnterior.y - posicaoProximo.y;
 
@@ -186,5 +180,12 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
 
     public boolean isTrocando() {
         return trocando;
+    }
+
+    @Override
+    public void dispose() {
+        for (PersonagemJogavel personagem : personagens) {
+            personagem.dispose();
+        }
     }
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" tiledversion="1.0.2685" orientation="orthogonal" renderorder="right-down" width="40" height="40" tilewidth="16" tileheight="16" infinite="0" nextobjectid="62">
+<map version="1.0" tiledversion="1.0.2685" orientation="orthogonal" renderorder="right-down" width="40" height="40" tilewidth="16" tileheight="16" infinite="0" nextobjectid="67">
  <tileset firstgid="1" source="tiles2.tsx"/>
  <tileset firstgid="401" source="tiles1.tsx"/>
  <layer name="Fundo" width="40" height="40">
@@ -190,11 +190,16 @@
    <polyline points="0,0 0,-48 96,-48 96,0 176,0 176,-48 256,-48 256,-192 416,-192 416,-272 336,-272 336,-288 480,-288 480,-448 384,-448 384,-320 368,-320 368,-448 288,-448 288,-288 304,-288 304,-272 176,-272 176,-288 240,-288 240,-336 272,-368 272,-448 48,-448 48,-336 96,-336 96,-320 64,-320 48,-320 48,-288 144,-288 144,-272 48,-272 48,-192 224,-192 224,-160 0,-160 0,-48"/>
   </object>
  </objectgroup>
- <objectgroup name="Interacoes">
-  <object id="33" name="EscadaTopo1" type="Escada" x="304" y="352" width="32" height="96"/>
-  <object id="34" name="EscadaTopo2" type="Escada" x="144" y="352" width="32" height="96"/>
-  <object id="35" name="EscadaInferior" type="Escada" x="224" y="448" width="32" height="144"/>
-  <object id="37" x="400" y="368" width="16"/>
+ <objectgroup name="Escadas">
+  <object id="62" name="EscadaInferior" x="224" y="448">
+   <polyline points="0,0 32,0"/>
+  </object>
+  <object id="65" name="EscasaSuperior2" x="304" y="352">
+   <polyline points="0,0 32,0"/>
+  </object>
+  <object id="66" name="EscadaSuperior1" x="144" y="352">
+   <polyline points="0,0 32,0"/>
+  </object>
  </objectgroup>
  <objectgroup name="Triggers">
   <object id="41" name="SaidaFase1" type="Saida" x="368" y="368" width="48" height="80"/>
