@@ -18,12 +18,12 @@ public class PersonagemEscudo extends PersonagemJogavel {
     @Override
     public void configurarAnimacoes() {
         //animacoes.adicionarAnimacao("parado", 10, 8, 1, 1f);
-        animacoes.adicionarAnimacao("parado", 62, 200, 2, 0.8f);
+        animacoes.adicionarAnimacao("parado", 10, 7, 1, 0.8f);
         animacoes.adicionarAnimacao("parado2", 62, 8, 1, 1f);
         animacoes.adicionarAnimacao("andando", 8, 47, 8, 0.1f);
         animacoes.adicionarAnimacao("andando2", 7, 87, 8, 0.1f);
-        animacoes.adicionarAnimacao("caindo", 62, 200, 2, 0.8f);
-        animacoes.adicionarAnimacao("caindo2", 35, 90, 2, 0.8f);
+        animacoes.adicionarAnimacao("caindo", 84, 253, 2, 0.8f);
+        animacoes.adicionarAnimacao("caindo2", 41, 210, 2, 0.8f);
     }
 
     @Override
