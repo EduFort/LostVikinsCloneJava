@@ -54,15 +54,15 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
         if (personagem.getPosicao().x < this.viewportWidth / 2) {
             if (personagem.getPosicao().y < this.viewportHeight / 2) {
                 position.set(this.viewportWidth / 2, this.viewportHeight / 2, 0);
-            }else {
+            } else {
                 position.set(this.viewportWidth / 2, personagem.getPosicao().y, 0);
             }
         } else if (personagem.getPosicao().y < this.viewportHeight / 2) {
             position.set(personagem.getPosicao().x, this.viewportHeight / 2, 0);
-        }else {
+        } else {
             position.set(personagem.getPosicao().x, personagem.getPosicao().y, 0);
         }
-        
+
     }
 
     @Override
@@ -85,13 +85,13 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
 
     private void calculaDistancia(int anterior) {
         PersonagemJogavel proximoPersonagem = personagens.get(jogadorControlado);
-        
+
         Vector2 posicaoAnterior = this.getPosicao();
         Vector2 posicaoProximo = proximoPersonagem.getPosicao();
-        if(posicaoProximo.x < this.viewportWidth / 2) {
+        if (posicaoProximo.x < this.viewportWidth / 2) {
             posicaoProximo.x = this.viewportWidth / 2;
         }
-        if(posicaoProximo.y < this.viewportHeight / 2) {
+        if (posicaoProximo.y < this.viewportHeight / 2) {
             posicaoProximo.y = this.viewportHeight / 2;
         }
 
@@ -111,28 +111,50 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
         passoY = (float) (distanciaY / tempo * -1);
     }
 
-    private void proximoJogador() {
-        if (jogadorControlado < personagens.size() - 1) {
-            jogadorControlado++;
-            calculaDistancia(jogadorControlado - 1);
-        } else {
-            jogadorControlado = 0;
-            calculaDistancia(personagens.size() - 1);
-        }
-        GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
-        trocando = true;
+    public void proximoJogador() {
+        int indiceInicial = jogadorControlado;
+        int proximoIndice = jogadorControlado;
+
+        do {
+            if (proximoIndice < personagens.size() - 1) {
+                proximoIndice++;
+            } else {
+                proximoIndice = 0;
+            }
+
+            PersonagemJogavel player = personagens.get(proximoIndice);
+            if (player.getVidas() > 0 && player .getCorpo() != null) {
+                int anterior = jogadorControlado;
+                jogadorControlado = proximoIndice;
+                calculaDistancia(anterior);
+                GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
+                trocando = true;
+                return;
+            }
+        } while (proximoIndice != indiceInicial);
     }
 
     private void jogadorAnterior() {
-        if (jogadorControlado > 0) {
-            jogadorControlado--;
-            calculaDistancia(jogadorControlado + 1);
-        } else {
-            jogadorControlado = personagens.size() - 1;
-            calculaDistancia(0);
-        }
-        GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
-        trocando = true;
+        int indiceInicial = jogadorControlado;
+        int indiceAnterior = jogadorControlado;
+
+        do {
+            if (indiceAnterior > 0) {
+                indiceAnterior--;
+            } else {
+                indiceAnterior = personagens.size() - 1;
+            }
+
+            PersonagemJogavel heroi = personagens.get(indiceAnterior);
+            if (heroi.getVidas() > 0 && heroi.getCorpo() != null) {
+                int posterior = jogadorControlado;
+                jogadorControlado = indiceAnterior;
+                calculaDistancia(posterior);
+                GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
+                trocando = true;
+                return;
+            }
+        } while (indiceAnterior != indiceInicial);
     }
 
     @Override
@@ -160,12 +182,12 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
         float objetoY = objeto.getPosicao().y;
 
         float margemX = 0.1f;
-        if(objetoX < this.viewportWidth / 2){
+        if (objetoX < this.viewportWidth / 2) {
             margemX = Math.abs((objetoX - objeto.getLargura()) - (this.viewportWidth / 2));
         }
 
         float margemY = 0.1f;
-        if(objetoY < this.viewportHeight / 2){
+        if (objetoY < this.viewportHeight / 2) {
             margemY = Math.abs((objetoY - objeto.getAltura()) - (this.viewportHeight / 2));
         }
 

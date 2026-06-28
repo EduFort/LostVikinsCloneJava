@@ -108,8 +108,5 @@ public class PersonagemEscudo extends PersonagemJogavel {
     public void acaoDePersonagem2() {
         acaoDePersonagem1();
     }
-
-    public boolean isDefendendo(){
-        return !escudoLevantado;
-    }
+    
 }

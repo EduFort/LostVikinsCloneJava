@@ -72,6 +72,10 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
         return corpo.getPosition();
     }
 
+    public Body getCorpo() {
+        return corpo;
+    }
+
     @Override
     public void dispose() {
         if (corpo != null && corpo.getWorld() != null) {

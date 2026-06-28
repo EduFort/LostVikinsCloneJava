@@ -23,6 +23,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected Sprite sprite;
     private int vidas;
     protected boolean viradoParaDireita = true;
+    protected boolean marcadoParaMorrer = false;
 
     public Personagem(float x, float y, int vidas, String Sprite, World mundo) {
         super(x, y, mundo);
@@ -97,15 +98,18 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     }
 
     @Override
-    public void sumir() {
-        // TODO Auto-generated method stub
-        if (!estaVivo()) {
-            corpo.setActive(false);
+    public void sumir(World mundo) {
+        if (this.corpo != null) {
+            mundo.destroyBody(this.corpo);
+            this.corpo = null;
         }
     }
 
     public void perderVida() {
         vidas--;
+        if (!estaVivo()) {
+            marcadoParaMorrer = true;
+        }
     }
 
     public boolean estaVivo() {
@@ -116,6 +120,10 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         setAnimacaoAtual();
     }
 
+    public boolean estaMarcadoParaMorrer() {
+        return marcadoParaMorrer;
+    }
+    
     @Override
     public void desenhar(SpriteBatch batch, float tempoDeEstado) {
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);

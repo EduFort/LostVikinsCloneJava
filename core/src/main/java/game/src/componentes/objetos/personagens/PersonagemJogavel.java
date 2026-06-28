@@ -122,6 +122,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setAnimacaoAtual() {
         super.setAnimacaoAtual();
+        if(!estaVivo()) {
+            setAnimacao("morrendo");
+        }
         if(tomandoDano) {
             setAnimacao("tomandoDano");
             return;
@@ -136,9 +139,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         }
         if (corpo.getLinearVelocity().y < -0.1f) {
             setAnimacao("caindo");
-        }
-        if(!estaVivo()) {
-            setAnimacao("morrendo");
         }
     }
 
@@ -220,10 +220,10 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
             return;
         }
 
-        super.perderVida();
+        perderVida();
 
         if (!estaVivo()) {
-            setAnimacao("morto");
+            setAnimacao("morrendo");
             return;
         }
 

@@ -93,7 +93,6 @@ public class LostVikings extends ApplicationAdapter {
         personagens.addAll(personagensJogaveis);
         personagens.addAll(inimigos);
 
-
         terrenos = new ArrayList<Terreno>();
         terrenos.add(new Plataforma(0, 0, mundo));
 
@@ -140,19 +139,45 @@ public class LostVikings extends ApplicationAdapter {
 
     public void gameplay() {
         if (!camera.isTrocando()) {
-            camera.seguir();
-            personagensJogaveis.get(camera.getJogadorControlado()).controles();
+            PersonagemJogavel vikingAtual = personagensJogaveis.get(camera.getJogadorControlado());
+            if (vikingAtual.getVidas() > 0 && vikingAtual.getCorpo() != null) {
+                camera.seguir();
+                vikingAtual.controles();
+            } else {
+                camera.proximoJogador();
+            }
         } else {
             camera.movimentar(1);
         }
-
         camera.controles();
+
         for (Personagem personagem : personagens) {
-            personagem.atualizar();
+            if (personagem.getVidas() > 0) {
+                personagem.atualizar();
+            }
         }
 
         mundo.step(1 / 60f, 6, 2);
+
+        for (Personagem personagem : personagens) {
+            if (personagem.estaMarcadoParaMorrer()) {
+                personagem.sumir(mundo);
+            }
+        }
+
         tempoDeEstado += Gdx.graphics.getDeltaTime();
+
+        boolean temAlguemVivo = false;
+        for (PersonagemJogavel p : personagensJogaveis) {
+            if (p.getVidas() > 0 && p.getCorpo() != null) {
+                temAlguemVivo = true;
+                break;
+            }
+        }
+
+        if (!temAlguemVivo) {
+            estadoAtual = EstadoJogo.INICIO;
+        }
 
         camera.update();
 
@@ -169,7 +194,9 @@ public class LostVikings extends ApplicationAdapter {
         batch.begin();
 
         for (Personagem personagem : personagens) {
-            personagem.desenhar(batch, tempoDeEstado);
+            if (personagem.getVidas() > 0) {
+                personagem.desenhar(batch, tempoDeEstado);
+            }
         }
 
         batch.end();
@@ -179,7 +206,7 @@ public class LostVikings extends ApplicationAdapter {
 
     @Override
     public void resize(int width, int height) {
-        if(hud!=null) {
+        if (hud != null) {
             hud.redimensionar(width, height);
         }
     }
