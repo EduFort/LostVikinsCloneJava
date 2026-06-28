@@ -11,11 +11,14 @@ import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.gerenciadores.FiltrosColisoes;
 import game.src.gerenciadores.GerenciadorInterativos;
+import game.src.componentes.objetos.interativos.ItemColetavel;
+import game.src.gerenciadores.Inventario;
 
 public class PersonagemJogavel extends Personagem implements Controlavel, Movimentavel {
     private float velocidade;
     private Escada escadaAtual;
     protected boolean subindoEscada;
+    private Inventario inventario;
     private float cronometroInvencibilidade;
     protected boolean tomandoDano;
 
@@ -23,6 +26,8 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         super(x, y, vidas, sprite, mundo);
         this.velocidade = 16f;
         this.subindoEscada = false;
+        this.inventario = new Inventario();
+        corpo.getFixtureList().first().setUserData(this);
         this.cronometroInvencibilidade = 0f;
         corpo.setUserData(this);
     }
@@ -137,7 +142,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         if (corpo.getLinearVelocity().y < -0.1f) {
             setAnimacao("caindo");
         }
-        if(!estaVivo()) {
+        if (!estaVivo()) {
             setAnimacao("morrendo");
         }
     }
@@ -161,8 +166,13 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     public void acaoUsar() {
-        // TODO Auto-generated method stub
-        System.out.println("Ação Usar executada!");
+        ItemColetavel item = inventario.usar();
+        if (item != null) {
+            ganharVida();
+            System.out.println("Vida recuperada! Vidas: " + getVidas());
+        } else {
+            System.out.println("Sem itens no inventário.");
+        }
     }
 
     public void acaoConfirmar() {
@@ -238,5 +248,16 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         filtroInvencivel.categoryBits = FiltrosColisoes.INVENCIVEL;
         filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
         fixture.setFilterData(filtroInvencivel);
+    }
+
+    public void coletarItem(ItemColetavel item) {
+        item.coletar();
+        boolean ok = inventario.adicionar(item);
+        if (!ok)
+            System.out.println("Inventário cheio!");
+    }
+
+    public Inventario getInventario() {
+        return inventario;
     }
 }

@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Lwjgl3Launcher",
+            "request": "launch",
+            "mainClass": "game.src.lwjgl3.Lwjgl3Launcher",
+            "projectName": "LostVikingsCloneJava-lwjgl3"
+        },
+        {
+            "type": "java",
             "name": "Rodar Jogo (VSCode Play)",
             "request": "launch",
             "mainClass": "game.src.lwjgl3.Lwjgl3Launcher",

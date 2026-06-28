@@ -24,7 +24,7 @@ public class InterfaceDeUsuario implements Disposable {
         this.table.setFillParent(true);
 
         this.cards = new CardPlayer[3];
-        
+
         this.cards[0] = new CardPlayer(3, 0, "Erik");
         this.cards[1] = new CardPlayer(3, 1, "Baleog");
         this.cards[2] = new CardPlayer(3, 1, "Olaf");
@@ -34,6 +34,12 @@ public class InterfaceDeUsuario implements Disposable {
         this.table.add(cards[2]);
 
         this.stage.addActor(table);
+    }
+
+    public void atualizarItensInventario(int indexViking, int quantidadeItens) {
+        if (indexViking >= 0 && indexViking < cards.length && cards[indexViking] != null) {
+            cards[indexViking].atualizarItens(quantidadeItens);
+        }
     }
 
     public void atualizarVidaDisponivel(int indexViking, int novasVidas) {

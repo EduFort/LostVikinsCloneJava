@@ -7,10 +7,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import game.src.gerenciadores.GerenciadorDeAssets;
+import com.badlogic.gdx.graphics.Texture;
+import game.src.gerenciadores.Inventario;
 
 public class CardPlayer extends Table {
     private int vidasQuantidade;
     private Table vidas;
+    private Table itens;
     private Image fundo;
     private TextureRegion regiaoPersonagem;
     private Image personagem;
@@ -72,6 +75,7 @@ public class CardPlayer extends Table {
     }
 
 public void configurar() {
+    //this.itens = new Table();
     Stack stackPreenchimento = new Stack();
     stackPreenchimento.add(fundo);
 
@@ -86,6 +90,8 @@ public void configurar() {
     }
     conteudoInterno.row(); 
     conteudoInterno.add(vidas).left().padTop(2);
+    //conteudoInterno.row();
+    //conteudoInterno.add(itens).left().padTop(2);
 
     stackPreenchimento.add(conteudoInterno);
     this.add(stackPreenchimento).size(192, 96);
@@ -107,4 +113,14 @@ public void configurar() {
         }
         this.invalidateHierarchy();
     }
+
+    public void atualizarItens(int quantidade) {
+    itens.clearChildren();
+    Texture texFruta = GerenciadorDeAssets.getInstancia().getTexture("fruta");
+    for (int i = 0; i < quantidade; i++) {
+        Image imgFruta = new Image(texFruta);
+        itens.add(imgFruta).size(12, 12).padRight(2);
+    }
+    this.invalidateHierarchy();
+}
 }

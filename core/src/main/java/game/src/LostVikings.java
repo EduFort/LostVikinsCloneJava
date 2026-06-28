@@ -30,6 +30,11 @@ import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.gerenciadores.GerenciadorMapa;
 import game.src.gerenciadores.escutadores.EscutadorContatos;
+import com.badlogic.gdx.physics.box2d.Contact;
+import com.badlogic.gdx.physics.box2d.ContactImpulse;
+import com.badlogic.gdx.physics.box2d.ContactListener;
+import com.badlogic.gdx.physics.box2d.Manifold;
+import game.src.componentes.objetos.interativos.ItemColetavel;
 
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all
@@ -50,6 +55,7 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<Desenhavel> desenhaveis;
 
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
+    private ArrayList<ItemColetavel> itens;
 
     private String nomeMapa = "mapa";
 
@@ -87,6 +93,48 @@ public class LostVikings extends ApplicationAdapter {
         personagensJogaveis.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
         personagensJogaveis.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
         personagensJogaveis.add(new PersonagemEscudo(4.0f, 22.5f, 3, "Olaf", mundo));
+
+        itens = new ArrayList<ItemColetavel>();
+        itens.add(new ItemColetavel(10f, 5f, mundo));
+
+        mundo.setContactListener(new ContactListener() {
+            @Override
+            public void beginContact(Contact contact) {
+                Object dadoA = contact.getFixtureA().getUserData();
+                Object dadoB = contact.getFixtureB().getUserData();
+
+                PersonagemJogavel jogador = null;
+                ItemColetavel item = null;
+
+                if (dadoA instanceof PersonagemJogavel)
+                    jogador = (PersonagemJogavel) dadoA;
+                if (dadoB instanceof PersonagemJogavel)
+                    jogador = (PersonagemJogavel) dadoB;
+                if (dadoA instanceof ItemColetavel)
+                    item = (ItemColetavel) dadoA;
+                if (dadoB instanceof ItemColetavel)
+                    item = (ItemColetavel) dadoB;
+
+                if (jogador != null && item != null && !item.isColetado()) {
+                    final PersonagemJogavel j = jogador;
+                    final ItemColetavel i = item;
+                    // guarda para processar fora do step do Box2D
+                    Gdx.app.postRunnable(() -> j.coletarItem(i));
+                }
+            }
+
+            @Override
+            public void endContact(Contact c) {
+            }
+
+            @Override
+            public void preSolve(Contact c, Manifold m) {
+            }
+
+            @Override
+            public void postSolve(Contact c, ContactImpulse ci) {
+            }
+        });
 
         inimigos.add(new Mumia(1, "Mumia", mundo));
 
@@ -158,6 +206,7 @@ public class LostVikings extends ApplicationAdapter {
 
         for (int i = 0; i < personagens.size(); i++) {
             hud.atualizarVidaDisponivel(i, personagens.get(i).getVidas());
+            hud.atualizarVidaDisponivel(i, personagens.get(i).getVidas());
         }
 
         GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
@@ -171,9 +220,20 @@ public class LostVikings extends ApplicationAdapter {
         for (Personagem personagem : personagens) {
             personagem.desenhar(batch, tempoDeEstado);
         }
+        for (ItemColetavel item : itens){
+            item.desenhar(batch);
+        }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.desenhar(batch, tempoDeEstado);;
+        }
 
         batch.end();
 
+        for (int i = 0; i < personagensJogaveis.size(); i++) {
+            hud.atualizarVidaDisponivel(i, personagensJogaveis.get(i).getVidas());
+            hud.atualizarItensInventario(i, personagensJogaveis.get(i).getInventario().contarItens());
+        }
+        
         hud.desenhar(Gdx.graphics.getDeltaTime());
     }
 
@@ -209,6 +269,7 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Mumia");
         GerenciadorDeAssets.getInstancia().loadTexture("HUD");
         GerenciadorDeAssets.getInstancia().loadTexture("Fundo");
+        GerenciadorDeAssets.getInstancia().loadTexture("fruta");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
     }
