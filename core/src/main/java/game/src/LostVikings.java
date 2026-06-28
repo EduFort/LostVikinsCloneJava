@@ -51,7 +51,7 @@ public class LostVikings extends ApplicationAdapter {
 
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
 
-    private String nomeMapa = "teste";
+    private String nomeMapa = "mapa";
 
     Box2DDebugRenderer debugRenderer;
 

@@ -32,7 +32,7 @@ public class PersonagemEscudo extends PersonagemJogavel {
         animacoes.adicionarAnimacao("caindo2", 41, 210, 2, 0.8f);
         animacoes.adicionarAnimacao("escalando", 6, 169, 4, 0.8f);
         animacoes.adicionarAnimacao("tomandoDano", 227, 209, 1, 1.5f);
-        animacoes.adicionarAnimacao("morrendo", 350, 293, 4, 1f);
+        animacoes.adicionarAnimacao("morrendo", 350, 293, 4, 0.9f);
     }
 
     @Override

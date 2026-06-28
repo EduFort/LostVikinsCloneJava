@@ -34,7 +34,7 @@ public class Escada extends ObjetoColisivo implements Clicavel, Shape2D {
 
     public void sair() {
         Filter filtro = this.fixture.getFilterData();
-        filtro.categoryBits = FiltrosColisoes.TERRENO;
+        filtro.categoryBits = FiltrosColisoes.ESCADA;
         fixture.setFilterData(filtro);
     }
 

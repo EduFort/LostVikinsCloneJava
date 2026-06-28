@@ -74,6 +74,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
             if (Gdx.input.isKeyPressed(Keys.W)) {
                 if (subindoEscada) {
                     corpo.applyForceToCenter(0, velocidade, true);
+                    sairEscadaCima();
                 } else {
                     for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
                         escada.clicar(this, Keys.W);
@@ -127,9 +128,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         }
         if (subindoEscada) {
             setAnimacao("escalando");
-            if (corpo.getLinearVelocity().y > 0.3f) {
-                sairEscadaCima();
-            }
             return;
         }
         if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3)
@@ -229,12 +227,12 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
             return;
         }
 
-        cronometroInvencibilidade = 2f;
+        cronometroInvencibilidade = 1.f;
         tomandoDano = true;
 
         corpo.setLinearVelocity(0, 0); // Zera a velocidade atual para o empurrão ser limpo
         corpo.setGravityScale(0);
-        corpo.setLinearVelocity(direcao * 1f, 0f);
+        corpo.setLinearVelocity(direcao * 1.5f, 0f);
 
         Filter filtroInvencivel = fixture.getFilterData();
         filtroInvencivel.categoryBits = FiltrosColisoes.INVENCIVEL;
