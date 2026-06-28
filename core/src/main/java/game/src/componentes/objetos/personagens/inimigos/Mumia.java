@@ -23,12 +23,12 @@ public class Mumia extends Inimigo {
     @Override
     public void configurarAnimacoes() {
         animacoes.adicionarAnimacao("parado", 0, 0, 1, 8f);
-        animacoes.adicionarAnimacao("andando", 0, 0, 12, 0.5f);
+        animacoes.adicionarAnimacao("andando", 0, 0, 12, 427, 0.5f);
     }
 
     @Override
     public void atualizar() {
-
+        super.atualizar();
         if (this.getPosicao().x >= destino.x && viradoParaDireita) {
             viradoParaDireita = !viradoParaDireita;
             origem = this.getPosicao();

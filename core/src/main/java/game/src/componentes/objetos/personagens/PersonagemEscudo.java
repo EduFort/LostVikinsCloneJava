@@ -31,6 +31,7 @@ public class PersonagemEscudo extends PersonagemJogavel {
         animacoes.adicionarAnimacao("caindo", 84, 253, 2, 0.8f);
         animacoes.adicionarAnimacao("caindo2", 41, 210, 2, 0.8f);
         animacoes.adicionarAnimacao("escalando", 6, 169, 4, 0.8f);
+        animacoes.adicionarAnimacao("tomandoDano", 227, 209, 1, 1.5f);
     }
 
     @Override
@@ -94,6 +95,7 @@ public class PersonagemEscudo extends PersonagemJogavel {
 
             if(escudoLevantado) {
                 fixtureDef.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+                
             } else {
                 fixtureDef.filter.maskBits = (FiltrosColisoes.INIMIGO);
             }
@@ -104,5 +106,9 @@ public class PersonagemEscudo extends PersonagemJogavel {
     @Override
     public void acaoDePersonagem2() {
         acaoDePersonagem1();
+    }
+
+    public boolean isDefendendo(){
+        return !escudoLevantado;
     }
 }

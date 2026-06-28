@@ -1,6 +1,5 @@
 package game.src.componentes.objetos.interativos;
 
-import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Shape2D;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.EdgeShape;
@@ -29,17 +28,12 @@ public class Escada extends ObjetoColisivo implements Clicavel, Shape2D {
     @Override
     public void clicar(PersonagemJogavel personagem, int tecla) {
         if (contains(personagem)) {
-            Fixture fixture = corpo.getFixtureList().first();
-            Filter filtro = fixture.getFilterData();
-            filtro.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
-            fixture.setFilterData(filtro);
             personagem.subirEscada(this);
         }
     }
 
     public void sair() {
-        Fixture fixture = corpo.getFixtureList().first();
-        Filter filtro = fixture.getFilterData();
+        Filter filtro = this.fixture.getFilterData();
         filtro.categoryBits = FiltrosColisoes.TERRENO;
         fixture.setFilterData(filtro);
     }
@@ -64,8 +58,8 @@ public class Escada extends ObjetoColisivo implements Clicavel, Shape2D {
     @Override
     protected void configuraFixture() {
         super.configuraFixture();
-        defFixture.filter.categoryBits = FiltrosColisoes.TERRENO;
-        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+        defFixture.filter.categoryBits = FiltrosColisoes.ESCADA;
+        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO | FiltrosColisoes.INVENCIVEL);
     }
 
     @Override
@@ -95,7 +89,6 @@ public class Escada extends ObjetoColisivo implements Clicavel, Shape2D {
         float limiteInferior = posEscada.y - altura;
         float limiteSuperior = posEscada.y + alturaObjeto;
 
-        // 3. Verificando se o centro do personagem (posObjeto) está dentro da área
         boolean dentroDoX = posObjeto.x >= limiteEsquerdo && posObjeto.x <= limiteDireito;
         boolean dentroDoY = posObjeto.y >= limiteInferior && posObjeto.y <= limiteSuperior;
 

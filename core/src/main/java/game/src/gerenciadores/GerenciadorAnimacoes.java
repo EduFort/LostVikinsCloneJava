@@ -24,6 +24,13 @@ public class GerenciadorAnimacoes {
         animacoes.put(nome, animacao);
     }
 
+    public void adicionarAnimacao(String nome, int comecoX, int começoY, int numeroQuadros, int largura, float duracao) {
+        TextureRegion regiao = new TextureRegion(textura, comecoX, começoY, largura, 32);
+        TextureRegion[] quadros = regiao.split(regiao.getRegionWidth() / numeroQuadros, 32)[0];
+        Animation<TextureRegion> animacao = new Animation<TextureRegion>(duracao, quadros);
+        animacoes.put(nome, animacao);
+    }
+
     public Animation<TextureRegion> getAnimacao(String nome) {
         return animacoes.get(nome);
     }

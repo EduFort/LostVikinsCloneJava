@@ -13,6 +13,8 @@ import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
 import game.src.componentes.hud.InterfaceDeUsuario;
+import game.src.componentes.interfaces.Desenhavel;
+import game.src.componentes.objetos.ObjetoDeJogo;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.componentes.objetos.personagens.PersonagemAtaque;
@@ -26,6 +28,7 @@ import game.src.componentes.objetos.terrenos.Terreno;
 import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.gerenciadores.GerenciadorMapa;
+import game.src.gerenciadores.escutadores.EscutadorContatos;
 
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all
@@ -37,12 +40,16 @@ public class LostVikings extends ApplicationAdapter {
     private SpriteBatch batch;
     private CameraDeJogo camera;
     private InterfaceDeUsuario hud;
-    private ArrayList<PersonagemJogavel> personagens;
+    private ArrayList<PersonagemJogavel> personagensJogaveis;
     private ArrayList<Inimigo> inimigos;
+    private ArrayList<Personagem> personagens;
     private ArrayList<Terreno> terrenos;
     private ArrayList<Escada> escadas;
+    private ArrayList<Desenhavel> desenhaveis;
 
-    private String nomeMapa = "mapa";
+    private ArrayList<ObjetoDeJogo> objetosDeJogo;
+
+    private String nomeMapa = "teste";
 
     Box2DDebugRenderer debugRenderer;
 
@@ -52,24 +59,38 @@ public class LostVikings extends ApplicationAdapter {
     @Override
     public void create() {
         mundo = new World(new Vector2(0, -10), true);
-        personagens = new ArrayList<PersonagemJogavel>();
+        mundo.setContactListener(new EscutadorContatos());
+        personagensJogaveis = new ArrayList<PersonagemJogavel>();
         inimigos = new ArrayList<Inimigo>();
+        personagens = new ArrayList<Personagem>();
+        objetosDeJogo = new ArrayList<ObjetoDeJogo>();
+        desenhaveis = new ArrayList<Desenhavel>();
 
         carregaRecursos();
         GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
         GerenciadorMapa.getInstancia().setMapaAtual(nomeMapa);
         escadas = GerenciadorMapa.getInstancia().getMapaAtual().criaEscadas(mundo);
 
-        personagens.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
-        personagens.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
-        personagens.add(new PersonagemEscudo(4.f, 22.5f, 3, "Olaf", mundo));
+        personagensJogaveis.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
+        personagensJogaveis.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
+        personagensJogaveis.add(new PersonagemEscudo(4.0f, 22.5f, 3, "Olaf", mundo));
 
         inimigos.add(new Mumia(1, "Mumia", mundo));
 
+        personagens.addAll(personagensJogaveis);
+        personagens.addAll(inimigos);
+
+
         terrenos = new ArrayList<Terreno>();
         terrenos.add(new Plataforma(0, 0, mundo));
+
+        objetosDeJogo.addAll(personagens);
+        objetosDeJogo.addAll(terrenos);
+
+        desenhaveis.addAll(personagens);
+
         batch = new SpriteBatch();
-        camera = new CameraDeJogo(personagens);
+        camera = new CameraDeJogo(personagensJogaveis);
 
         hud = new InterfaceDeUsuario(batch);
 
@@ -92,17 +113,19 @@ public class LostVikings extends ApplicationAdapter {
 
         if (!camera.isTrocando()) {
             camera.seguir();
-            personagens.get(camera.getJogadorControlado()).controles();
+            personagensJogaveis.get(camera.getJogadorControlado()).controles();
         } else {
             camera.movimentar(1);
         }
-        for (Inimigo inimigo : inimigos) {
-            inimigo.atualizar();
-        }
+
         camera.controles();
+        for (Personagem personagem : personagens) {
+            personagem.atualizar();
+        }
 
         mundo.step(1 / 60f, 6, 2);
         tempoDeEstado += Gdx.graphics.getDeltaTime();
+
         camera.update();
 
         for (int i = 0; i < personagens.size(); i++) {
@@ -120,9 +143,6 @@ public class LostVikings extends ApplicationAdapter {
         for (Personagem personagem : personagens) {
             personagem.desenhar(batch, tempoDeEstado);
         }
-        for (Inimigo inimigo : inimigos) {
-            inimigo.desenhar(batch, tempoDeEstado);;
-        }
 
         batch.end();
 
@@ -139,15 +159,10 @@ public class LostVikings extends ApplicationAdapter {
         batch.dispose();
         mundo.dispose();
         debugRenderer.dispose();
-        for (PersonagemJogavel personagemJogavel : personagens) {
-            personagemJogavel.dispose();
+        for (ObjetoDeJogo objeto : objetosDeJogo) {
+            objeto.dispose();
         }
-        for (Terreno plataforma : terrenos) {
-            plataforma.dispose();
-        }
-        for (Inimigo inimigo : inimigos) {
-            inimigo.dispose();
-        }
+        GerenciadorDeAssets.getInstancia().dispose();
         camera.dispose();
         hud.dispose();
     }

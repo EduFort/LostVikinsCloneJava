@@ -3,6 +3,7 @@ package game.src.componentes.objetos.personagens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.Filter;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Controlavel;
@@ -15,25 +16,43 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     private float velocidade;
     private Escada escadaAtual;
     protected boolean subindoEscada;
+    private float cronometroInvencibilidade;
+    protected boolean tomandoDano;
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
         this.velocidade = 16f;
         this.subindoEscada = false;
-    }
-
-    @Override
-    protected void configuraCorpo(Vector2 posicao) {
-        super.configuraCorpo(posicao);
+        this.cronometroInvencibilidade = 0f;
+        corpo.setUserData(this);
     }
 
     @Override
     protected void configuraFixture() {
         super.configuraFixture();
         defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
-        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.TERRENO_MOVEL
-                | FiltrosColisoes.ESCUDO);
+        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO
+                | FiltrosColisoes.ESCADA);
 
+    }
+
+    @Override
+    public void atualizar() {
+        super.atualizar();
+        if (cronometroInvencibilidade > 0) {
+            cronometroInvencibilidade -= Gdx.graphics.getDeltaTime(); // Diminui o tempo que passou
+
+            // O tempo acabou exatamente AGORA!
+            if (cronometroInvencibilidade <= 0) {
+                cronometroInvencibilidade = 0;
+                tomandoDano = false; // Libera os controles do jogador
+                Filter filtroNormal = fixture.getFilterData();
+                filtroNormal.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
+                filtroNormal.maskBits = (short) (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA);
+                fixture.setFilterData(filtroNormal);
+                corpo.setGravityScale(1);
+            }
+        }
     }
 
     @Override
@@ -51,49 +70,50 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     @Override
     public void controles() {
-        if (Gdx.input.isKeyPressed(Keys.W)) {
-            if (subindoEscada) {
-                corpo.applyForceToCenter(0, velocidade, true);
-                sairEscadaCima();
-            } else {
-                for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
-                    escada.clicar(this, Keys.W);
+        if (!tomandoDano) {
+            if (Gdx.input.isKeyPressed(Keys.W)) {
+                if (subindoEscada) {
+                    corpo.applyForceToCenter(0, velocidade, true);
+                } else {
+                    for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
+                        escada.clicar(this, Keys.W);
+                    }
                 }
             }
-        }
-        if (Gdx.input.isKeyPressed(Keys.S)) {
-            if (subindoEscada) {
-                corpo.applyForceToCenter(0, -velocidade, true);
-            } else {
-                for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
-                    escada.clicar(this, Keys.S);
+            if (Gdx.input.isKeyPressed(Keys.S)) {
+                if (subindoEscada) {
+                    corpo.applyForceToCenter(0, -velocidade, true);
+                } else {
+                    for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
+                        escada.clicar(this, Keys.S);
+                    }
                 }
             }
-        }
 
-        if (Gdx.input.isKeyPressed(Keys.D)) {
-            sairEscada();
-            viradoParaDireita = true;
-            movimentar(1);
+            if (Gdx.input.isKeyPressed(Keys.D)) {
+                sairEscada();
+                viradoParaDireita = true;
+                movimentar(1);
 
-        }
-        if (Gdx.input.isKeyPressed(Keys.A)) {
-            sairEscada();
-            viradoParaDireita = false;
-            movimentar(-1);
-        }
-        if (!subindoEscada) {
-            if (Gdx.input.isKeyJustPressed(Keys.J)) {
-                acaoDePersonagem1();
             }
-            if (Gdx.input.isKeyJustPressed(Keys.K)) {
-                acaoDePersonagem2();
+            if (Gdx.input.isKeyPressed(Keys.A)) {
+                sairEscada();
+                viradoParaDireita = false;
+                movimentar(-1);
             }
-            if (Gdx.input.isKeyJustPressed(Keys.R)) {
-                acaoUsar();
-            }
-            if (Gdx.input.isKeyJustPressed(Keys.ENTER)) {
-                acaoConfirmar();
+            if (!subindoEscada) {
+                if (Gdx.input.isKeyJustPressed(Keys.J)) {
+                    acaoDePersonagem1();
+                }
+                if (Gdx.input.isKeyJustPressed(Keys.K)) {
+                    acaoDePersonagem2();
+                }
+                if (Gdx.input.isKeyJustPressed(Keys.R)) {
+                    acaoUsar();
+                }
+                if (Gdx.input.isKeyJustPressed(Keys.ENTER)) {
+                    acaoConfirmar();
+                }
             }
         }
     }
@@ -101,8 +121,15 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setAnimacaoAtual() {
         super.setAnimacaoAtual();
-        if(subindoEscada){
+        if(tomandoDano) {
+            setAnimacao("tomandoDano");
+            return;
+        }
+        if (subindoEscada) {
             setAnimacao("escalando");
+            if (corpo.getLinearVelocity().y > 0.3f) {
+                sairEscadaCima();
+            }
             return;
         }
         if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3)
@@ -148,6 +175,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void sairEscadaCima() {
         if (escadaAtual != null) {
             if (getPosicao().y - getAltura() / 2 > escadaAtual.getPosicao().y) {
+                Filter filtro = fixture.getFilterData();
+                filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
+                fixture.setFilterData(filtro);
                 subindoEscada = false;
                 corpo.setGravityScale(1);
                 corpo.setLinearDamping(0);
@@ -162,6 +192,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void sairEscada() {
         if (escadaAtual != null) {
             if (subindoEscada) {
+                Filter filtro = fixture.getFilterData();
+                filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
+                fixture.setFilterData(filtro);
                 subindoEscada = false;
                 corpo.setGravityScale(1);
                 corpo.setLinearDamping(0);
@@ -171,11 +204,41 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     public void subirEscada(Escada escada) {
+        Filter filtro = fixture.getFilterData();
+        filtro.maskBits = (short) (FiltrosColisoes.TERRENO);
+        fixture.setFilterData(filtro);
         subindoEscada = true;
         corpo.setGravityScale(0);
         corpo.setLinearDamping(1f);
         corpo.setLinearVelocity(0, 0);
         super.setPosicao(escada.getPosicao().x + escada.getLargura() / 2, this.getPosicao().y);
         this.escadaAtual = escada;
+    }
+
+    public void serAtingido() {
+
+        float direcao = viradoParaDireita ? -1 : 1; // Direção do empurrão
+        if (cronometroInvencibilidade > 0) {
+            return;
+        }
+
+        super.perderVida();
+
+        if (!estaVivo()) {
+            setAnimacao("morto");
+            return;
+        }
+
+        cronometroInvencibilidade = 2f;
+        tomandoDano = true;
+
+        corpo.setLinearVelocity(0, 0); // Zera a velocidade atual para o empurrão ser limpo
+        corpo.setGravityScale(0);
+        corpo.setLinearVelocity(direcao * 1f, 0f);
+
+        Filter filtroInvencivel = fixture.getFilterData();
+        filtroInvencivel.categoryBits = FiltrosColisoes.INVENCIVEL;
+        filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
+        fixture.setFilterData(filtroInvencivel);
     }
 }

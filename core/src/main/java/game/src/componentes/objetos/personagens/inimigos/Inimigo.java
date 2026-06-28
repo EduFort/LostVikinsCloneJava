@@ -1,5 +1,6 @@
 package game.src.componentes.objetos.personagens.inimigos;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Movimentavel;
@@ -12,6 +13,7 @@ public class Inimigo extends Personagem implements Movimentavel {
     public Inimigo(int vidas, String Sprite, World mundo) {
         super(vidas, Sprite, mundo);
         this.velocidade = 1f;
+        corpo.setUserData(this);
     }
 
     @Override
@@ -19,12 +21,9 @@ public class Inimigo extends Personagem implements Movimentavel {
         super.configuraFixture();
         defFixture.filter.categoryBits = FiltrosColisoes.INIMIGO;
         defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO
-                | FiltrosColisoes.TERRENO_MOVEL
-                | FiltrosColisoes.ESCUDO);
+                | FiltrosColisoes.ESCADA | FiltrosColisoes.ESCUDO);
     }
 
-    public void atualizar() {
-    }
 
     @Override
     public void movimentar(float multiplicador) {

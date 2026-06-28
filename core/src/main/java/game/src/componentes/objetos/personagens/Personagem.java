@@ -112,9 +112,12 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         return vidas > 0;
     }
 
+    public void atualizar() {
+        setAnimacaoAtual();
+    }
+
     @Override
     public void desenhar(SpriteBatch batch, float tempoDeEstado) {
-        setAnimacaoAtual();
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);
         sprite.setRegion(frameAtual);
         sprite.setFlip(!viradoParaDireita, false);

@@ -27,7 +27,7 @@ public class Plataforma extends Terreno{
         super.configuraFixture();
 
         defFixture.filter.categoryBits = FiltrosColisoes.TERRENO;
-        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO | FiltrosColisoes.INVENCIVEL);
     }
 
     @Override    

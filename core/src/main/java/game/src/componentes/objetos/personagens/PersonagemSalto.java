@@ -26,7 +26,7 @@ public class PersonagemSalto extends PersonagemJogavel {
         animacoes.adicionarAnimacao("caindo", 72, 211, 2, 0.8f);
         animacoes.adicionarAnimacao("correndo", 4, 147, 8, 0.1f);
         animacoes.adicionarAnimacao("escalando", 5, 289, 4, 0.8f);
-
+        animacoes.adicionarAnimacao("tomandoDano", 236, 398, 1, 1.5f);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class PersonagemSalto extends PersonagemJogavel {
             super.setAnimacaoAtual();
             tempoCorrendo = 0f;
 
-            if (corpo.getLinearVelocity().y > 0.1f && !subindoEscada) {
+            if (corpo.getLinearVelocity().y > 0.1f && !subindoEscada && !tomandoDano) {
                 setAnimacao("pulando");
             }
             
