@@ -109,9 +109,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
                 && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
             setAnimacao("andando");
         }
-
         if (corpo.getLinearVelocity().y < -0.1f) {
             setAnimacao("caindo");
+        }
+        if(!estaVivo()) {
+            setAnimacao("morrendo");
         }
     }
 

@@ -26,6 +26,7 @@ public class PersonagemSalto extends PersonagemJogavel {
         animacoes.adicionarAnimacao("caindo", 72, 211, 2, 0.8f);
         animacoes.adicionarAnimacao("correndo", 4, 147, 8, 0.1f);
         animacoes.adicionarAnimacao("escalando", 5, 289, 4, 0.8f);
+        animacoes.adicionarAnimacao("morrendo", 410, 233, 4, 1f);
 
     }
 
