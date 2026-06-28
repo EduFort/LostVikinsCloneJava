@@ -126,13 +126,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     public void acaoDePersonagem1() {
-        // TODO Auto-generated method stub
         System.out.println("Ação de Personagem 1 executada!");
         System.out.println("Posição do personagem: " + getPosicao());
     }
 
     public void acaoDePersonagem2() {
-        // TODO Auto-generated method stub
         System.out.println("Ação de Personagem 2 executada!");
         System.out.println("Velocidade do personagem: " + corpo.getLinearVelocity());
     }
