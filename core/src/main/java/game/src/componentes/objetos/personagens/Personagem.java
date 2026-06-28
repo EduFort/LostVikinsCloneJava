@@ -133,4 +133,11 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     public void desenhar(SpriteBatch batch) {
         sprite.draw(batch);
     }
+
+    @Override
+    public void dispose() {
+        if (sprite != null) {
+            sprite.getTexture().dispose();
+        }
+    }
 }

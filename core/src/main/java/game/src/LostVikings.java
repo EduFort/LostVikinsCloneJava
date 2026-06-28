@@ -97,6 +97,20 @@ public class LostVikings extends ApplicationAdapter {
         tempoDeEstado += Gdx.graphics.getDeltaTime();
     }
 
+    @Override
+    public void dispose() {
+        batch.dispose();
+        mundo.dispose();
+        debugRenderer.dispose();
+        for (PersonagemJogavel personagemJogavel : personagens) {
+            personagemJogavel.dispose();
+        }
+        for (Terreno plataforma : terrenos) {
+            plataforma.dispose();
+        }
+        camera.dispose();
+    }
+
     private void carregaRecursos() {
         GerenciadorDeAssets.getInstancia().loadMap(nomeMapa);
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
