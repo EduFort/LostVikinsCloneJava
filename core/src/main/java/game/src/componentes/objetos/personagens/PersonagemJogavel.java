@@ -10,6 +10,7 @@ import game.src.componentes.interfaces.Controlavel;
 import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.gerenciadores.FiltrosColisoes;
+import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.componentes.objetos.interativos.ItemColetavel;
 import game.src.gerenciadores.Inventario;
@@ -129,9 +130,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         super.setAnimacaoAtual();
         if(!estaVivo()) {
             setAnimacao("morrendo");
+            GerenciadorDeAssets.getInstancia().getSound("morte");
         }
         if(tomandoDano) {
             setAnimacao("tomandoDano");
+            GerenciadorDeAssets.getInstancia().getSound("danoPersonagem");
             return;
         }
         if (subindoEscada) {
@@ -144,9 +147,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         }
         if (corpo.getLinearVelocity().y < -0.1f) {
             setAnimacao("caindo");
-        }
-        if (!estaVivo()) {
-            setAnimacao("morrendo");
         }
     }
 

@@ -6,6 +6,7 @@ import com.badlogic.gdx.physics.box2d.World;
 import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.gerenciadores.FiltrosColisoes;
+import game.src.gerenciadores.GerenciadorDeAssets;
 
 public class Inimigo extends Personagem implements Movimentavel {
     private float velocidade;
@@ -45,5 +46,11 @@ public class Inimigo extends Personagem implements Movimentavel {
         this.sprite.setSize(2.0f, 2.0f);
         this.sprite.setColor(1, 1, 1, 1);
         this.sprite.setOrigin(0, 0);
+    }
+
+    @Override
+    public void perderVida(){
+        super.perderVida();
+        GerenciadorDeAssets.getInstancia().getSound("acertoInimigo");
     }
 }

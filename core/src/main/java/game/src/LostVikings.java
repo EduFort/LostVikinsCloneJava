@@ -303,7 +303,6 @@ public class LostVikings extends ApplicationAdapter {
 
     private void carregaSons() {
         GerenciadorDeAssets.getInstancia().loadMusic("MusicaDeFundo");
-        GerenciadorDeAssets.getInstancia().loadMusic("anda");
         GerenciadorDeAssets.getInstancia().loadSound("acertoNoInimigo");
         GerenciadorDeAssets.getInstancia().loadSound("bolaDeFogo");
         GerenciadorDeAssets.getInstancia().loadSound("danoPersonagem");
