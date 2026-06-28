@@ -75,7 +75,7 @@ public class CardPlayer extends Table {
     }
 
 public void configurar() {
-    //this.itens = new Table();
+    this.itens = new Table();
     Stack stackPreenchimento = new Stack();
     stackPreenchimento.add(fundo);
 
@@ -90,8 +90,8 @@ public void configurar() {
     }
     conteudoInterno.row(); 
     conteudoInterno.add(vidas).left().padTop(2);
-    //conteudoInterno.row();
-    //conteudoInterno.add(itens).left().padTop(2);
+    conteudoInterno.row();
+    conteudoInterno.add(itens).left().padTop(2);
 
     stackPreenchimento.add(conteudoInterno);
     this.add(stackPreenchimento).size(192, 96);
