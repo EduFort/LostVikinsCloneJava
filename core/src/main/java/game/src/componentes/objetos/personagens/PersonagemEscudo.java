@@ -1,15 +1,22 @@
 package game.src.componentes.objetos.personagens;
 
-import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.EdgeShape;
+import com.badlogic.gdx.physics.box2d.Fixture;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.physics.box2d.World;
+
+import game.src.gerenciadores.FiltrosColisoes;
 
 public class PersonagemEscudo extends PersonagemJogavel {
     private boolean escudoLevantado = false;
+    private Fixture escudoFixture;
 
     public PersonagemEscudo(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
     }
-    
+
     @Override
     public void setSprite() {
         super.setSprite();
@@ -17,7 +24,6 @@ public class PersonagemEscudo extends PersonagemJogavel {
 
     @Override
     public void configurarAnimacoes() {
-        //animacoes.adicionarAnimacao("parado", 10, 8, 1, 1f);
         animacoes.adicionarAnimacao("parado", 10, 7, 1, 0.8f);
         animacoes.adicionarAnimacao("parado2", 62, 8, 1, 1f);
         animacoes.adicionarAnimacao("andando", 8, 47, 8, 0.1f);
@@ -28,17 +34,20 @@ public class PersonagemEscudo extends PersonagemJogavel {
 
     @Override
     public void setAnimacaoAtual() {
-        if(!escudoLevantado) {
+        if (!escudoLevantado) {
             super.setAnimacaoAtual();
         } else {
-            if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3) && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
+            if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3)
+                    && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
                 setAnimacao("andando2");
             }
 
             if (corpo.getLinearVelocity().y < -0.1f) {
                 setAnimacao("caindo2");
-            }
-            
+                corpo.setGravityScale(0.2f); 
+            } else {
+                corpo.setGravityScale(1.0f); 
+            }  
             if ((corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3) && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
                 setAnimacao("parado2");
             }
@@ -48,7 +57,43 @@ public class PersonagemEscudo extends PersonagemJogavel {
     @Override
     public void acaoDePersonagem1() {
         escudoLevantado = !escudoLevantado;
-        
+        if (escudoFixture != null) {
+            corpo.destroyFixture(escudoFixture);
+            escudoFixture = null;
+        }
+        FixtureDef def = constroiEscudo();
+        escudoFixture = corpo.createFixture(def);
+        def.shape.dispose();
+    }
+
+    public FixtureDef constroiEscudo() {
+            PolygonShape shape = (PolygonShape) corpo.getFixtureList().first().getShape();
+            Vector2 vertice = new Vector2();
+            shape.getVertex(2, vertice);
+
+            EdgeShape topoShape = new EdgeShape();
+            if(escudoLevantado) {
+                topoShape.set(new Vector2(-(vertice.x), vertice.y+0.02f), new Vector2(vertice.x, vertice.y+0.02f)); 
+            } else {
+                if(viradoParaDireita) {
+                    topoShape.set(new Vector2(vertice.x, vertice.y), new Vector2(vertice.x, -vertice.y)); 
+                } else {
+                    topoShape.set(new Vector2(-vertice.x, vertice.y), new Vector2(-vertice.x, -vertice.y)); 
+                }
+            }
+
+            FixtureDef fixtureDef = new FixtureDef();
+            fixtureDef.shape = topoShape;
+            fixtureDef.friction = 0f;
+            fixtureDef.filter.categoryBits = FiltrosColisoes.ESCUDO;
+
+            if(escudoLevantado) {
+                fixtureDef.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+            } else {
+                fixtureDef.filter.maskBits = (FiltrosColisoes.INIMIGO);
+            }
+
+            return fixtureDef;
     }
 
     @Override

@@ -27,7 +27,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     protected void configuraFixture() {
         super.configuraFixture();
         defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
-        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.TERRENO_MOVEL);
+        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.TERRENO_MOVEL | FiltrosColisoes.ESCUDO);
 
     }
 

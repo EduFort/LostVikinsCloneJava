@@ -51,6 +51,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected void configuraCorpo(Vector2 posicao) {
         defCorpo = new BodyDef();
         posicao = GerenciadorMapa.getInstancia().getMapaAtual().getSpawn(this.getClass().getSimpleName());
+        defCorpo.fixedRotation = true;
 
         if (posicao == null) {
             throw new IllegalStateException("Spawn não encontrado!");

@@ -57,8 +57,10 @@ public class PersonagemSalto extends PersonagemJogavel {
 
     @Override
     public void acaoDePersonagem1() {
-        if (Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
-            corpo.applyLinearImpulse(0, 32, corpo.getWorldCenter().x, corpo.getWorldCenter().y, true);
+        if(!correndo) {
+            if (Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
+                corpo.applyLinearImpulse(0, 32, corpo.getWorldCenter().x, corpo.getWorldCenter().y, true);
+            }
         }
     }
     @Override
