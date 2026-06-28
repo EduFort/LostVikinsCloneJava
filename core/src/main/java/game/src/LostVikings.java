@@ -116,6 +116,25 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");
+        carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
+    }
+
+    private void carregaSons(){
+        GerenciadorDeAssets.getInstancia().loadMusic("MusicaDeFundo");
+        GerenciadorDeAssets.getInstancia().loadSound("acertoNoInimigo");
+        GerenciadorDeAssets.getInstancia().loadSound("bolaDeFogo");
+        GerenciadorDeAssets.getInstancia().loadSound("danoPersonagem");
+        GerenciadorDeAssets.getInstancia().loadSound("escadas");
+        GerenciadorDeAssets.getInstancia().loadSound("escudo");
+        GerenciadorDeAssets.getInstancia().loadSound("espada");
+        GerenciadorDeAssets.getInstancia().loadSound("flecha");
+        GerenciadorDeAssets.getInstancia().loadSound("item");
+        GerenciadorDeAssets.getInstancia().loadSound("morte");
+        GerenciadorDeAssets.getInstancia().loadSound("porta");
+        GerenciadorDeAssets.getInstancia().loadSound("pulo");
+        GerenciadorDeAssets.getInstancia().loadSound("queda");
+        GerenciadorDeAssets.getInstancia().loadSound("quedaAlta");
+        GerenciadorDeAssets.getInstancia().loadSound("trocaPersonagem");
     }
 }

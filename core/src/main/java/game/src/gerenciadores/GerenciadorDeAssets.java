@@ -1,6 +1,8 @@
 package game.src.gerenciadores;
 
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
@@ -30,6 +32,14 @@ public class GerenciadorDeAssets extends AssetManager{
         }
         super.load(nome + ".tmx", TiledMap.class);
     }
+    
+    public void loadMusic(String nome){
+        super.load(nome+".mp3",Music.class);
+    }
+
+    public void loadSound(String nome){
+        super.load(nome+".wav", Sound.class);
+    }
 
     public Texture getTexture(String nome) {
         return super.get(nome + ".png", Texture.class);
@@ -37,6 +47,14 @@ public class GerenciadorDeAssets extends AssetManager{
 
     public TiledMap getMap(String nome) {
         return super.get(nome + ".tmx", TiledMap.class);
+    }
+
+    public Music getMusic(String nome){
+        return super.get(nome+ ".mp3", Music.class);
+    }
+
+    public Sound getSound(String nome){
+        return super.get(nome+ ".wav", Sound.class);
     }
 
     public void dispose(){
