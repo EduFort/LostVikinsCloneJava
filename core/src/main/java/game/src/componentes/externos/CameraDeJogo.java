@@ -33,7 +33,7 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
         this.personagens = personagens;
         jogadorControlado = 0;
         trocando = false;
-        velocidade = 5f;
+        velocidade = 10f;
     }
 
     public CameraDeJogo(ArrayList<PersonagemJogavel> personagens) {

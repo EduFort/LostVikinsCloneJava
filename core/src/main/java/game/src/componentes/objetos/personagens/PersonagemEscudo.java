@@ -30,10 +30,15 @@ public class PersonagemEscudo extends PersonagemJogavel {
         animacoes.adicionarAnimacao("andando2", 7, 87, 8, 0.1f);
         animacoes.adicionarAnimacao("caindo", 84, 253, 2, 0.8f);
         animacoes.adicionarAnimacao("caindo2", 41, 210, 2, 0.8f);
+        animacoes.adicionarAnimacao("escalando", 6, 169, 4, 0.8f);
     }
 
     @Override
     public void setAnimacaoAtual() {
+        if(subindoEscada){
+            setAnimacao("escalando");
+            return;
+        }
         if (!escudoLevantado) {
             super.setAnimacaoAtual();
         } else {

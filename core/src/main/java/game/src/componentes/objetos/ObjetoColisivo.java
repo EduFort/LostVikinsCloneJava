@@ -25,6 +25,10 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
         criaCorpo(mundo);
     }
 
+    public ObjetoColisivo(float x, float y, float largura, float altura) {
+        //TODO Auto-generated constructor stub
+    }
+
     protected void configuraFixture() {
         defFixture = new FixtureDef();
     }
@@ -55,6 +59,13 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
     }
 
     protected abstract Shape defineFormato();
+
+    public void setPosicao(Vector2 posicao) {
+        corpo.setTransform(posicao, corpo.getAngle());
+    }
+    public void setPosicao(float x, float y) {
+        corpo.setTransform(x, y , corpo.getAngle());
+    }
 
     @Override
     public Vector2 getPosicao() {

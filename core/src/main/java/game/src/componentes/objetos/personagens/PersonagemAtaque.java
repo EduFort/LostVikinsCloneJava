@@ -17,5 +17,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
     public void configurarAnimacoes() {
         animacoes.adicionarAnimacao("parado", 8, 10, 2, 8f);
         animacoes.adicionarAnimacao("andando", 13, 85, 8, 0.1f);
+        animacoes.adicionarAnimacao("caindo", 13, 85, 8, 0.1f);
+        animacoes.adicionarAnimacao("escalando", 13, 242, 4, 0.8f);
     }
 }

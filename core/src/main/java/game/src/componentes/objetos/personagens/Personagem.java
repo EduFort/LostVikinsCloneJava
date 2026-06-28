@@ -63,7 +63,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     @Override
     protected Shape defineFormato() {
         PolygonShape forma = new PolygonShape();
-        forma.setAsBox(0.98f, 0.98f);
+        forma.setAsBox(0.75f, 0.98f);
         return forma;
     }
 
@@ -84,12 +84,12 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     @Override
     public float getAltura() {
-        return sprite.getHeight();
+        return sprite.getHeight() / 2;
     }
 
     @Override
     public float getLargura() {
-        return sprite.getWidth();
+        return sprite.getWidth() / 2;
     }
 
     public int getVidas() {

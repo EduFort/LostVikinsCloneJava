@@ -25,11 +25,16 @@ public class PersonagemSalto extends PersonagemJogavel {
         animacoes.adicionarAnimacao("pulando", 6, 211, 2, 1.2f);
         animacoes.adicionarAnimacao("caindo", 72, 211, 2, 0.8f);
         animacoes.adicionarAnimacao("correndo", 4, 147, 8, 0.1f);
+        animacoes.adicionarAnimacao("escalando", 5, 289, 4, 0.8f);
 
     }
 
     @Override
     public void setAnimacaoAtual() {
+        if(subindoEscada){
+            setAnimacao("escalando");
+            return;
+        }
         if(!correndo) {
             super.setAnimacaoAtual();
             tempoCorrendo = 0f;
@@ -61,7 +66,7 @@ public class PersonagemSalto extends PersonagemJogavel {
     public void acaoDePersonagem1() {
         if(!correndo) {
             if (Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
-                corpo.applyLinearImpulse(0, 32, corpo.getWorldCenter().x, corpo.getWorldCenter().y, true);
+                corpo.applyLinearImpulse(0, 20f, corpo.getWorldCenter().x, corpo.getWorldCenter().y, true);
                 GerenciadorDeAssets.getInstancia().getSound("pulo").play();
             }
         }

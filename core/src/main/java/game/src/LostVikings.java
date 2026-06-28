@@ -12,6 +12,8 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
+import game.src.componentes.interfaces.Clicavel;
+import game.src.componentes.objetos.interativos.Escada;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.componentes.objetos.personagens.PersonagemAtaque;
 import game.src.componentes.objetos.personagens.PersonagemEscudo;
@@ -20,6 +22,7 @@ import game.src.componentes.objetos.personagens.PersonagemSalto;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
 import game.src.gerenciadores.GerenciadorDeAssets;
+import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.gerenciadores.GerenciadorMapa;
 
 /**
@@ -33,6 +36,7 @@ public class LostVikings extends ApplicationAdapter {
     private CameraDeJogo camera;
     private ArrayList<PersonagemJogavel> personagens;
     private ArrayList<Terreno> terrenos;
+    private ArrayList<Escada> escadas;
 
     private String nomeMapa = "mapa";
 
@@ -49,6 +53,7 @@ public class LostVikings extends ApplicationAdapter {
         carregaRecursos();
         GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
         GerenciadorMapa.getInstancia().setMapaAtual(nomeMapa);
+        escadas = GerenciadorMapa.getInstancia().getMapaAtual().criaEscadas(mundo);
 
         personagens.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
         personagens.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
@@ -61,6 +66,9 @@ public class LostVikings extends ApplicationAdapter {
 
         debugRenderer = new Box2DDebugRenderer();
 
+        for (Escada escada : escadas) {
+            GerenciadorInterativos.getInstancia().adicionarEscada(escada);
+        }
         tempoDeEstado = 0f;
         somDeFundo = GerenciadorDeAssets.getInstancia().getMusic("MusicaDeFundo");
         somDeFundo.setLooping(true);
@@ -77,7 +85,6 @@ public class LostVikings extends ApplicationAdapter {
 
         GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
 
-        
         GerenciadorMapa.getInstancia().getMapaAtual().renderizar();
         batch.setProjectionMatrix(camera.combined);
         debugRenderer.render(mundo, camera.combined);
