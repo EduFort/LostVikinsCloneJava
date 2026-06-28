@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
@@ -38,6 +39,7 @@ public class LostVikings extends ApplicationAdapter {
     Box2DDebugRenderer debugRenderer;
 
     private float tempoDeEstado;
+    Music somDeFundo;
 
     @Override
     public void create() {
@@ -60,6 +62,10 @@ public class LostVikings extends ApplicationAdapter {
         debugRenderer = new Box2DDebugRenderer();
 
         tempoDeEstado = 0f;
+        somDeFundo = GerenciadorDeAssets.getInstancia().getMusic("MusicaDeFundo");
+        somDeFundo.setLooping(true);
+        somDeFundo.setVolume(0.3f);
+        somDeFundo.play();
     }
 
     @Override
@@ -122,6 +128,7 @@ public class LostVikings extends ApplicationAdapter {
 
     private void carregaSons(){
         GerenciadorDeAssets.getInstancia().loadMusic("MusicaDeFundo");
+        GerenciadorDeAssets.getInstancia().loadMusic("anda");
         GerenciadorDeAssets.getInstancia().loadSound("acertoNoInimigo");
         GerenciadorDeAssets.getInstancia().loadSound("bolaDeFogo");
         GerenciadorDeAssets.getInstancia().loadSound("danoPersonagem");

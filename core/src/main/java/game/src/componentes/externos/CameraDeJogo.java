@@ -13,6 +13,7 @@ import game.src.componentes.interfaces.Movimentavel;
 import game.src.componentes.objetos.ObjetoBidimensional;
 import game.src.componentes.objetos.ObjetoDeJogo;
 import game.src.componentes.objetos.personagens.PersonagemJogavel;
+import game.src.gerenciadores.GerenciadorDeAssets;
 
 public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Controlavel, Movimentavel, Shape2D {
 
@@ -118,6 +119,7 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
             jogadorControlado = 0;
             calculaDistancia(personagens.size() - 1);
         }
+        GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
         trocando = true;
     }
 
@@ -129,6 +131,7 @@ public class CameraDeJogo extends OrthographicCamera implements ObjetoDeJogo, Co
             jogadorControlado = personagens.size() - 1;
             calculaDistancia(0);
         }
+        GerenciadorDeAssets.getInstancia().getSound("trocaPersonagem").play();
         trocando = true;
     }
 

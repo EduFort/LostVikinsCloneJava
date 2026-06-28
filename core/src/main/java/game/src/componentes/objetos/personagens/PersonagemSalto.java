@@ -3,6 +3,8 @@ package game.src.componentes.objetos.personagens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.physics.box2d.World;
 
+import game.src.gerenciadores.GerenciadorDeAssets;
+
 public class PersonagemSalto extends PersonagemJogavel {
     private boolean correndo=false;
     private float tempoCorrendo = 0f;
@@ -60,6 +62,7 @@ public class PersonagemSalto extends PersonagemJogavel {
         if(!correndo) {
             if (Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
                 corpo.applyLinearImpulse(0, 32, corpo.getWorldCenter().x, corpo.getWorldCenter().y, true);
+                GerenciadorDeAssets.getInstancia().getSound("pulo").play();
             }
         }
     }
