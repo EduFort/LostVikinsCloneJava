@@ -12,6 +12,7 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
+import game.src.componentes.hud.InterfaceDeUsuario;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.componentes.objetos.personagens.PersonagemAtaque;
@@ -35,6 +36,7 @@ public class LostVikings extends ApplicationAdapter {
 
     private SpriteBatch batch;
     private CameraDeJogo camera;
+    private InterfaceDeUsuario hud;
     private ArrayList<PersonagemJogavel> personagens;
     private ArrayList<Inimigo> inimigos;
     private ArrayList<Terreno> terrenos;
@@ -69,6 +71,8 @@ public class LostVikings extends ApplicationAdapter {
         batch = new SpriteBatch();
         camera = new CameraDeJogo(personagens);
 
+        hud = new InterfaceDeUsuario(batch);
+
         debugRenderer = new Box2DDebugRenderer();
 
         for (Escada escada : escadas) {
@@ -83,14 +87,31 @@ public class LostVikings extends ApplicationAdapter {
 
     @Override
     public void render() {
-
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        if (!camera.isTrocando()) {
+            camera.seguir();
+            personagens.get(camera.getJogadorControlado()).controles();
+        } else {
+            camera.movimentar(1);
+        }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.atualizar();
+        }
+        camera.controles();
+
+        mundo.step(1 / 60f, 6, 2);
+        tempoDeEstado += Gdx.graphics.getDeltaTime();
         camera.update();
 
-        GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
+        for (int i = 0; i < personagens.size(); i++) {
+            hud.atualizarVidaDisponivel(i, personagens.get(i).getVidas()); 
+        }
 
+        GerenciadorMapa.getInstancia().getMapaAtual().setCamera(camera);
         GerenciadorMapa.getInstancia().getMapaAtual().renderizar();
+
         batch.setProjectionMatrix(camera.combined);
         debugRenderer.render(mundo, camera.combined);
 
@@ -105,20 +126,12 @@ public class LostVikings extends ApplicationAdapter {
 
         batch.end();
 
-        if (!camera.isTrocando()) {
-            camera.seguir();
-            personagens.get(camera.getJogadorControlado()).controles();
-        } else {
-            camera.movimentar(1);
-        }
-        for (Inimigo inimigo : inimigos) {
-            inimigo.atualizar();
-        }
+        hud.desenhar(Gdx.graphics.getDeltaTime());
+    }
 
-        camera.controles();
-
-        mundo.step(1 / 60f, 6, 2);
-        tempoDeEstado += Gdx.graphics.getDeltaTime();
+    @Override
+    public void resize(int width, int height) {
+        hud.redimensionar(width, height);
     }
 
     @Override
@@ -136,6 +149,7 @@ public class LostVikings extends ApplicationAdapter {
             inimigo.dispose();
         }
         camera.dispose();
+        hud.dispose();
     }
 
     private void carregaRecursos() {
@@ -144,6 +158,7 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");
         GerenciadorDeAssets.getInstancia().loadTexture("Mumia");
+        GerenciadorDeAssets.getInstancia().loadTexture("HUD");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
     }

@@ -31,15 +31,11 @@ public class PersonagemSalto extends PersonagemJogavel {
 
     @Override
     public void setAnimacaoAtual() {
-        if(subindoEscada){
-            setAnimacao("escalando");
-            return;
-        }
         if(!correndo) {
             super.setAnimacaoAtual();
             tempoCorrendo = 0f;
 
-            if (corpo.getLinearVelocity().y > 0.1f) {
+            if (corpo.getLinearVelocity().y > 0.1f && !subindoEscada) {
                 setAnimacao("pulando");
             }
             
