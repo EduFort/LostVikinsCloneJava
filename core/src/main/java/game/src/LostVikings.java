@@ -97,44 +97,44 @@ public class LostVikings extends ApplicationAdapter {
         itens = new ArrayList<ItemColetavel>();
         itens.add(new ItemColetavel(10f, 5f, mundo));
 
-        mundo.setContactListener(new ContactListener() {
-            @Override
-            public void beginContact(Contact contact) {
-                Object dadoA = contact.getFixtureA().getUserData();
-                Object dadoB = contact.getFixtureB().getUserData();
+        // mundo.setContactListener(new ContactListener() {
+        //     @Override
+        //     public void beginContact(Contact contact) {
+        //         Object dadoA = contact.getFixtureA().getUserData();
+        //         Object dadoB = contact.getFixtureB().getUserData();
 
-                PersonagemJogavel jogador = null;
-                ItemColetavel item = null;
+        //         PersonagemJogavel jogador = null;
+        //         ItemColetavel item = null;
 
-                if (dadoA instanceof PersonagemJogavel)
-                    jogador = (PersonagemJogavel) dadoA;
-                if (dadoB instanceof PersonagemJogavel)
-                    jogador = (PersonagemJogavel) dadoB;
-                if (dadoA instanceof ItemColetavel)
-                    item = (ItemColetavel) dadoA;
-                if (dadoB instanceof ItemColetavel)
-                    item = (ItemColetavel) dadoB;
+        //         if (dadoA instanceof PersonagemJogavel)
+        //             jogador = (PersonagemJogavel) dadoA;
+        //         if (dadoB instanceof PersonagemJogavel)
+        //             jogador = (PersonagemJogavel) dadoB;
+        //         if (dadoA instanceof ItemColetavel)
+        //             item = (ItemColetavel) dadoA;
+        //         if (dadoB instanceof ItemColetavel)
+        //             item = (ItemColetavel) dadoB;
 
-                if (jogador != null && item != null && !item.isColetado()) {
-                    final PersonagemJogavel j = jogador;
-                    final ItemColetavel i = item;
-                    // guarda para processar fora do step do Box2D
-                    Gdx.app.postRunnable(() -> j.coletarItem(i));
-                }
-            }
+        //         if (jogador != null && item != null && !item.isColetado()) {
+        //             final PersonagemJogavel j = jogador;
+        //             final ItemColetavel i = item;
+        //             // guarda para processar fora do step do Box2D
+        //             Gdx.app.postRunnable(() -> j.coletarItem(i));
+        //         }
+        //     }
 
-            @Override
-            public void endContact(Contact c) {
-            }
+        //     @Override
+        //     public void endContact(Contact c) {
+        //     }
 
-            @Override
-            public void preSolve(Contact c, Manifold m) {
-            }
+        //     @Override
+        //     public void preSolve(Contact c, Manifold m) {
+        //     }
 
-            @Override
-            public void postSolve(Contact c, ContactImpulse ci) {
-            }
-        });
+        //     @Override
+        //     public void postSolve(Contact c, ContactImpulse ci) {
+        //     }
+        // });
 
         inimigos.add(new Mumia(1, "Mumia", mundo));
 

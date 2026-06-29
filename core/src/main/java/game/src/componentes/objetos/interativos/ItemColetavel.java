@@ -3,7 +3,6 @@ package game.src.componentes.objetos.interativos;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
@@ -22,7 +21,7 @@ public class ItemColetavel extends ObjetoColisivo {
         Texture tex = GerenciadorDeAssets.getInstancia().getTexture("fruta");
         sprite = new Sprite(tex);
         sprite.setSize(1f, 1f);
-        corpo.getFixtureList().first().setUserData(this);
+        corpo.setUserData(this);
     }
 
     @Override
