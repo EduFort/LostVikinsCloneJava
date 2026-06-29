@@ -3,14 +3,15 @@ package game.src.componentes.objetos.personagens;
 import com.badlogic.gdx.physics.box2d.World;
 
 public class PersonagemAtaque extends PersonagemJogavel {
-    public boolean atacando=false;
+    private boolean atacando = false;
+    private boolean dispararProjetil = false;
 
     public PersonagemAtaque(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
-        tempoParaMorrer=2;
-        tempoParaMorrer*=0.8;
+        tempoParaMorrer = 2;
+        tempoParaMorrer *= 0.8;
     }
-    
+
     @Override
     public void setSprite() {
         super.setSprite();
@@ -25,24 +26,43 @@ public class PersonagemAtaque extends PersonagemJogavel {
         animacoes.adicionarAnimacao("tomandoDano", 11, 513, 1, 0.9f);
         animacoes.adicionarAnimacao("morrendo", 355, 134, 2, 0.9f);
         animacoes.adicionarAnimacao("espadando", 12, 165, 4, 1f);
+        animacoes.adicionarAnimacao("atirando", 12, 165, 4, 1f);
     }
 
     @Override
-    public void setAnimacaoAtual() {
-        super.setAnimacaoAtual();
-        if(atacando) {
+    public void acaoDePersonagem1() {
+        if (!atacando) {
             setAnimacao("espadando");
+            atacando = true;
+            com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
+                @Override
+                public void run() {
+                    atacando = false;
+                }
+            }, 1f);
         }
     }
+
     @Override
-    public void acaoDePersonagem1() {
-        setAnimacao("espadando");
-        atacando=true;
-        com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
-            @Override
-            public void run() {
-                atacando = false;
-            }
-        }, 0.9f);
+    public void acaoDePersonagem2() {
+        if (!atacando) {
+            setAnimacao("atirando");
+            atacando = true;
+            com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
+                @Override
+                public void run() {
+                    atacando = false;
+                }
+            }, 1f);
+            dispararProjetil = true;
+        }
+    }
+
+    public boolean deveDispararProjetil() {
+        return dispararProjetil;
+    }
+
+    public void resetarDisparo() {
+        this.dispararProjetil = false;
     }
 }

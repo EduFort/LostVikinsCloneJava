@@ -1,0 +1,98 @@
+package game.src.componentes.objetos;
+
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import com.badlogic.gdx.physics.box2d.BodyDef.BodyType;
+import com.badlogic.gdx.physics.box2d.PolygonShape;
+import com.badlogic.gdx.physics.box2d.Shape;
+import com.badlogic.gdx.physics.box2d.World;
+
+import game.src.componentes.interfaces.Desenhavel;
+import game.src.componentes.interfaces.Sumivel;
+import game.src.gerenciadores.FiltrosColisoes;
+import game.src.gerenciadores.GerenciadorDeAssets;
+
+public class Projetil extends ObjetoColisivo implements Desenhavel, Sumivel{
+    private Sprite sprite;
+    protected boolean marcadoParaSumir = false;
+
+    public Projetil(float x, float y, String Sprite, World mundo, boolean viradoParaDireita, float vel) {
+        super(x, y, mundo);
+
+        TextureRegion textura = new TextureRegion(GerenciadorDeAssets.getInstancia().getTexture(Sprite));
+        this.sprite = new Sprite(textura);
+        this.sprite.setSize(9f, 9f);
+        if (!viradoParaDireita) {
+            sprite.flip(true, false);
+            vel = -vel;
+        }
+        this.corpo.setGravityScale(0f);
+        this.corpo.setUserData(this);
+        this.corpo.setLinearVelocity(new Vector2(vel, 0));
+    }
+
+    @Override
+    public float getLargura() {
+        return sprite.getWidth() / 2;
+    }
+
+    @Override
+    public float getAltura() {
+        return sprite.getHeight() / 2;
+    }
+
+    @Override
+    public Shape defineFormato() {
+        PolygonShape forma = new PolygonShape();
+        forma.setAsBox(0.5f, 0.2f);
+        return forma;
+    }
+
+    @Override
+    public void configuraFixture() {
+        super.configuraFixture();
+        defFixture.density = 1.0f;
+        defFixture.friction = 0.5f;
+        defFixture.restitution = 0.0f;
+        defFixture.filter.categoryBits = FiltrosColisoes.ATAQUE;
+        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO);
+    }
+
+    @Override
+    public void configuraCorpo(Vector2 posicao) {
+        defCorpo = new BodyDef();
+        defCorpo.fixedRotation = true;
+        defCorpo.type = BodyType.DynamicBody;
+        defCorpo.position.set(posicao);
+    }
+
+    @Override
+    public void desenhar(SpriteBatch batch) {
+        if (corpo != null && sprite != null) {
+            sprite.setPosition(corpo.getPosition().x - sprite.getWidth() / 2,
+                    corpo.getPosition().y - sprite.getHeight() / 2);
+            sprite.draw(batch);
+        }
+    }
+
+    @Override
+    public void sumir(World mundo) {
+        if (this.corpo != null) {
+            mundo.destroyBody(this.corpo);
+            this.corpo = null;
+        }
+    }
+
+    @Override
+    public boolean estaMarcadoParaSumir() {
+        return marcadoParaSumir;
+    }
+
+    public void marcarParaSumir() {
+        marcadoParaSumir=true;
+    }
+
+}

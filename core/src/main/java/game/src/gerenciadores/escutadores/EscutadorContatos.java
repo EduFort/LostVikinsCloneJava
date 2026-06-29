@@ -8,6 +8,7 @@ import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.Manifold;
 
+import game.src.componentes.objetos.Projetil;
 import game.src.componentes.objetos.interativos.ItemColetavel;
 import game.src.componentes.objetos.personagens.PersonagemJogavel;
 import game.src.componentes.objetos.personagens.inimigos.Inimigo;
@@ -82,6 +83,17 @@ public class EscutadorContatos implements ContactListener {
                             j.coletarItem(i);
                         }
                     });
+                }
+            }
+            boolean colisaoInimigoProjetil = (userA instanceof Inimigo && userB instanceof Projetil) ||
+                    (userB instanceof Inimigo && userA instanceof Projetil);
+            if (colisaoInimigoProjetil) {
+                Inimigo inimigo = userA instanceof Inimigo ? (Inimigo) userA : (userB instanceof Inimigo ? (Inimigo) userB : null);
+                Projetil projetil = userA instanceof Projetil ? (Projetil) userA : (userB instanceof Projetil ? (Projetil) userB : null);
+
+                if (inimigo != null && projetil != null) {
+                    projetil.marcarParaSumir();
+                    inimigo.perderVida();
                 }
             }
         }

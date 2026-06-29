@@ -18,6 +18,7 @@ import game.src.componentes.externos.telas.TelaFinal;
 import game.src.componentes.externos.telas.TelaInicial;
 import game.src.componentes.interfaces.Desenhavel;
 import game.src.componentes.objetos.ObjetoDeJogo;
+import game.src.componentes.objetos.Projetil;
 import game.src.componentes.objetos.interativos.Escada;
 import game.src.componentes.objetos.interativos.ItemColetavel;
 import game.src.componentes.objetos.personagens.Personagem;
@@ -55,8 +56,6 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
     private ArrayList<ItemColetavel> itens;
 
-    private String nomeMapa = "mapa";
-
     Box2DDebugRenderer debugRenderer;
 
     private float tempoDeEstado;
@@ -75,9 +74,10 @@ public class LostVikings extends ApplicationAdapter {
         telas = new ArrayList<Tela>();
         telas.add(new TelaInicial(batch));
         telas.add(new TelaFinal(batch));
+        debugRenderer = new Box2DDebugRenderer();
     }
 
-    private void iniciarGameplay() {
+    private void iniciarGameplay(String nomeMapa) {
         mundo = new World(new Vector2(0, -10), true);
         mundo.setContactListener(new EscutadorContatos());
         personagensJogaveis = new ArrayList<PersonagemJogavel>();
@@ -94,8 +94,8 @@ public class LostVikings extends ApplicationAdapter {
         personagensJogaveis.add(new PersonagemSalto(2, 4, 3, "Erik", mundo));
         personagensJogaveis.add(new PersonagemAtaque(27.5f, 21.5f, 3, "Baleog", mundo));
         personagensJogaveis.add(new PersonagemEscudo(4.0f, 22.5f, 3, "Olaf", mundo));
-        
-        itens.add(new ItemColetavel(10f, 5f, mundo, 0));
+
+        itens.add(new ItemColetavel(10f, 5f, mundo, "fruta"));
         inimigos.add(new Mumia(1, "Mumia", mundo));
 
         personagens.addAll(personagensJogaveis);
@@ -114,7 +114,6 @@ public class LostVikings extends ApplicationAdapter {
         camera = new CameraDeJogo(personagensJogaveis);
 
         hud = new InterfaceDeUsuario(batch);
-        debugRenderer = new Box2DDebugRenderer();
 
         for (Escada escada : escadas) {
             GerenciadorInterativos.getInstancia().adicionarEscada(escada);
@@ -137,13 +136,13 @@ public class LostVikings extends ApplicationAdapter {
 
         if (estadoAtual == EstadoJogo.INICIO) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
-                iniciarGameplay();
+                iniciarGameplay("mapa");
             }
             telas.get(0).desenhar(Gdx.graphics.getDeltaTime());
 
         } else if (estadoAtual == EstadoJogo.JOGANDO) {
             gameplay();
-        } else if(estadoAtual == EstadoJogo.FINAL) {
+        } else if (estadoAtual == EstadoJogo.FINAL) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
                 reiniciarGameplay();
             }
@@ -194,6 +193,25 @@ public class LostVikings extends ApplicationAdapter {
                 break;
             }
         }
+        for (PersonagemJogavel p : personagensJogaveis) {
+            if (p instanceof PersonagemAtaque) {
+                PersonagemAtaque baleog = (PersonagemAtaque) p;
+
+                if (baleog.deveDispararProjetil()) {
+                    Projetil flecha = new Projetil(
+                            baleog.getCorpo().getPosition().x,
+                            baleog.getCorpo().getPosition().y,
+                            "fruta",
+                            mundo,
+                            baleog.isViradoParaDireita(),
+                            15f
+                    );
+
+                    objetosDeJogo.add(flecha);
+                    baleog.resetarDisparo();
+                }
+            }
+        }
 
         if (!temAlguemVivo) {
             estadoAtual = EstadoJogo.FINAL;
@@ -221,13 +239,14 @@ public class LostVikings extends ApplicationAdapter {
                 personagem.desenhar(batch, tempoDeEstado);
             }
         }
-        for (ItemColetavel item : itens){
+        for (ItemColetavel item : itens) {
             item.desenhar(batch);
         }
 
         batch.end();
-        
+
         hud.desenhar(Gdx.graphics.getDeltaTime());
+        
     }
 
     public void reiniciarGameplay() {
@@ -235,10 +254,13 @@ public class LostVikings extends ApplicationAdapter {
             somDeFundo.stop();
         }
         if (mundo != null) {
-            mundo.dispose(); 
+            mundo.dispose();
         }
-        iniciarGameplay();
+
+        GerenciadorInterativos.getInstancia().getEscadas().clear();
+        iniciarGameplay("mapa");
     }
+
     @Override
     public void resize(int width, int height) {
         if (hud != null) {
@@ -264,7 +286,7 @@ public class LostVikings extends ApplicationAdapter {
     }
 
     private void carregaRecursos() {
-        GerenciadorDeAssets.getInstancia().loadMap(nomeMapa);
+        GerenciadorDeAssets.getInstancia().loadMap("mapa");
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");

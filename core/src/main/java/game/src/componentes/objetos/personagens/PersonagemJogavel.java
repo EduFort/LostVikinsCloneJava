@@ -195,6 +195,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void sairEscada() {
         if (escadaAtual != null) {
             if (subindoEscada) {
+                setColisaoPadrao();
                 subindoEscada = false;
                 corpo.setGravityScale(1);
                 corpo.setLinearDamping(0);
