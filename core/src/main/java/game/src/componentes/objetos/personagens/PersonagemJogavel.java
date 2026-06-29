@@ -24,7 +24,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
-        this.velocidade = 16f;
+        this.velocidade = 24f;
         this.subindoEscada = false;
         this.inventario = new Inventario();
         corpo.getFixtureList().first().setUserData(this);

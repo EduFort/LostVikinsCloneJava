@@ -12,10 +12,14 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
-import game.src.componentes.hud.InterfaceDeUsuario;
+import game.src.componentes.externos.hud.InterfaceDeUsuario;
+import game.src.componentes.externos.telas.Tela;
+import game.src.componentes.externos.telas.TelaFinal;
+import game.src.componentes.externos.telas.TelaInicial;
 import game.src.componentes.interfaces.Desenhavel;
 import game.src.componentes.objetos.ObjetoDeJogo;
 import game.src.componentes.objetos.interativos.Escada;
+import game.src.componentes.objetos.interativos.ItemColetavel;
 import game.src.componentes.objetos.personagens.Personagem;
 import game.src.componentes.objetos.personagens.PersonagemAtaque;
 import game.src.componentes.objetos.personagens.PersonagemEscudo;
@@ -25,14 +29,10 @@ import game.src.componentes.objetos.personagens.inimigos.Inimigo;
 import game.src.componentes.objetos.personagens.inimigos.Mumia;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
-import game.src.componentes.telas.Tela;
-import game.src.componentes.telas.TelaFinal;
-import game.src.componentes.telas.TelaInicial;
 import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
 import game.src.gerenciadores.GerenciadorMapa;
 import game.src.gerenciadores.escutadores.EscutadorContatos;
-import game.src.componentes.objetos.interativos.ItemColetavel;
 
 /**
  * {@link com.badlogic.gdx.ApplicationListener} implementation shared by all

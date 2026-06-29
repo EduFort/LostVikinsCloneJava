@@ -1,4 +1,4 @@
-package game.src.componentes.hud;
+package game.src.componentes.externos.hud;
 
 import java.util.ArrayList;
 

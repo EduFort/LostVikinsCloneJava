@@ -1,4 +1,4 @@
-package game.src.componentes.telas;
+package game.src.componentes.externos.telas;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
