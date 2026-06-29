@@ -129,11 +129,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         super.setAnimacaoAtual();
         if(!estaVivo()) {
             setAnimacao("morrendo");
-            GerenciadorDeAssets.getInstancia().getSound("morte");
+            GerenciadorDeAssets.getInstancia().getSound("morte").play();
         }
         if(tomandoDano) {
             setAnimacao("tomandoDano");
-            GerenciadorDeAssets.getInstancia().getSound("danoPersonagem");
+            GerenciadorDeAssets.getInstancia().getSound("danoPersonagem").play();
             return;
         }
         if (subindoEscada) {

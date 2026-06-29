@@ -51,6 +51,6 @@ public class Inimigo extends Personagem implements Movimentavel {
     @Override
     public void perderVida(){
         super.perderVida();
-        GerenciadorDeAssets.getInstancia().getSound("acertoInimigo");
+        GerenciadorDeAssets.getInstancia().getSound("acertoInimigo").play();
     }
 }
