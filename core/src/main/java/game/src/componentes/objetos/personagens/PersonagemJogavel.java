@@ -20,7 +20,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     protected boolean subindoEscada;
     private Inventario inventario;
     private float cronometroInvencibilidade;
-    protected boolean tomandoDano;
 
     public PersonagemJogavel(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
@@ -225,7 +224,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     public void serAtingido() {
-
         float direcao = viradoParaDireita ? -1 : 1; // Direção do empurrão
         if (cronometroInvencibilidade > 0) {
             return;

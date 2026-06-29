@@ -3,6 +3,7 @@ package game.src.componentes.objetos.personagens;
 import com.badlogic.gdx.physics.box2d.World;
 
 public class PersonagemAtaque extends PersonagemJogavel {
+    public boolean atacando=false;
 
     public PersonagemAtaque(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
@@ -23,5 +24,25 @@ public class PersonagemAtaque extends PersonagemJogavel {
         animacoes.adicionarAnimacao("escalando", 13, 242, 4, 0.8f);
         animacoes.adicionarAnimacao("tomandoDano", 11, 513, 1, 0.9f);
         animacoes.adicionarAnimacao("morrendo", 355, 134, 2, 0.9f);
+        animacoes.adicionarAnimacao("espadando", 12, 165, 4, 1f);
+    }
+
+    @Override
+    public void setAnimacaoAtual() {
+        super.setAnimacaoAtual();
+        if(atacando) {
+            setAnimacao("espadando");
+        }
+    }
+    @Override
+    public void acaoDePersonagem1() {
+        setAnimacao("espadando");
+        atacando=true;
+        com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
+            @Override
+            public void run() {
+                atacando = false;
+            }
+        }, 0.9f);
     }
 }
