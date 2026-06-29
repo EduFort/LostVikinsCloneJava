@@ -58,7 +58,6 @@ public class LostVikings extends ApplicationAdapter {
 
     Box2DDebugRenderer debugRenderer;
 
-    private float tempoDeEstado;
     Music somDeFundo;
 
     private enum EstadoJogo {
@@ -118,7 +117,6 @@ public class LostVikings extends ApplicationAdapter {
         for (Escada escada : escadas) {
             GerenciadorInterativos.getInstancia().adicionarEscada(escada);
         }
-        tempoDeEstado = 0f;
 
         somDeFundo = GerenciadorDeAssets.getInstancia().getMusic("MusicaDeFundo");
         somDeFundo.setLooping(true);
@@ -184,7 +182,6 @@ public class LostVikings extends ApplicationAdapter {
             }
         }
 
-        tempoDeEstado += Gdx.graphics.getDeltaTime();
 
         boolean temAlguemVivo = false;
         for (PersonagemJogavel p : personagensJogaveis) {
@@ -234,7 +231,7 @@ public class LostVikings extends ApplicationAdapter {
 
         for (Personagem personagem : personagens) {
             if (!personagem.estaMarcadoParaSumir()) {
-                personagem.desenhar(batch, tempoDeEstado);
+                personagem.desenhar(batch);
             }
         }
         for (ItemColetavel item : itens) {

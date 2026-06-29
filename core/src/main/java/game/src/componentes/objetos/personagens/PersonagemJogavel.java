@@ -54,6 +54,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
                 corpo.setGravityScale(1);
             }
         }
+        if(subindoEscada && corpo.getLinearVelocity().y > 0.1f) {
+            sairEscadaCima();
+        }
     }
 
     @Override
@@ -75,7 +78,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
             if (Gdx.input.isKeyPressed(Keys.W)) {
                 if (subindoEscada) {
                     corpo.applyForceToCenter(0, velocidade, true);
-                    sairEscadaCima();
                 } else {
                     for (Escada escada : GerenciadorInterativos.getInstancia().getEscadas()) {
                         escada.clicar(this, Keys.W);
@@ -123,25 +125,32 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setAnimacaoAtual() {
         super.setAnimacaoAtual();
-        if (!estaVivo()) {
+        if(!estaVivo() && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("morrendo"))) {
             setAnimacao("morrendo");
             GerenciadorDeAssets.getInstancia().getSound("morte").play();
+            return;
         }
-        if (tomandoDano) {
+        if(tomandoDano && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("tomandoDano"))) {
             setAnimacao("tomandoDano");
             GerenciadorDeAssets.getInstancia().getSound("danoPersonagem").play();
             return;
         }
-        if (subindoEscada) {
+        if (subindoEscada && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("escalando"))) {
             setAnimacao("escalando");
             return;
         }
         if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3)
                 && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
-            setAnimacao("andando");
+            if(animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("andando"))) {
+                setAnimacao("andando");
+                return;
+            }
         }
         if (corpo.getLinearVelocity().y < -0.1f) {
-            setAnimacao("caindo");
+            if(animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("caindo"))) {
+                setAnimacao("caindo");
+                return;
+            }
         }
     }
 

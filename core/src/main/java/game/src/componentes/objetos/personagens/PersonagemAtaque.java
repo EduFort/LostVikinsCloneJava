@@ -8,8 +8,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
 
     public PersonagemAtaque(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
-        tempoParaMorrer = 2;
-        tempoParaMorrer *= 0.8;
+        tempoParaMorrer = 1.6f;
     }
 
     @Override
@@ -22,17 +21,42 @@ public class PersonagemAtaque extends PersonagemJogavel {
         animacoes.adicionarAnimacao("parado", 8, 10, 2, 8f);
         animacoes.adicionarAnimacao("andando", 13, 85, 8, 0.1f);
         animacoes.adicionarAnimacao("caindo", 13, 390, 2, 0.9f);
-        animacoes.adicionarAnimacao("escalando", 13, 242, 4, 0.8f);
+        animacoes.adicionarAnimacao("escalando", 13, 242, 4, 112, 0.8f);
         animacoes.adicionarAnimacao("tomandoDano", 11, 513, 1, 0.9f);
         animacoes.adicionarAnimacao("morrendo", 355, 134, 2, 0.9f);
-        animacoes.adicionarAnimacao("espadando", 12, 165, 4, 1f);
+        animacoes.adicionarAnimacao("espadando", 12, 165, 4, 142, 0.4f);
         animacoes.adicionarAnimacao("atirando", 12, 165, 4, 1f);
+    }
+
+    @Override
+    public void controles(){
+        if(!atacando){
+            super.controles();
+        }
+    }
+
+    @Override
+    public void atualizar() {
+        super.atualizar();
+        if(atacando){
+            if(animacaoAtual != null && animacaoAtual.isAnimationFinished(tempoDeEstado)){
+                atacando = false;
+            }
+        }
+    }
+
+    @Override
+    public void setAnimacaoAtual() {
+        if(!atacando){
+            super.setAnimacaoAtual();
+        }
     }
 
     @Override
     public void acaoDePersonagem1() {
         if (!atacando) {
             setAnimacao("espadando");
+            animacaoAtual.setPlayMode(com.badlogic.gdx.graphics.g2d.Animation.PlayMode.NORMAL); 
             atacando = true;
             com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
                 @Override
@@ -47,6 +71,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
     public void acaoDePersonagem2() {
         if (!atacando) {
             setAnimacao("atirando");
+            animacaoAtual.setPlayMode(com.badlogic.gdx.graphics.g2d.Animation.PlayMode.NORMAL);
             atacando = true;
             com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
                 @Override

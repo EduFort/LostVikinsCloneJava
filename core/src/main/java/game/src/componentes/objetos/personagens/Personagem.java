@@ -1,5 +1,6 @@
 package game.src.componentes.objetos.personagens;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -26,6 +27,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected boolean marcadoParaMorrer = false;
     protected float tempoParaMorrer;
     protected boolean tomandoDano;
+    protected float tempoDeEstado;
 
     public Personagem(float x, float y, int vidas, String Sprite, World mundo) {
         super(x, y, mundo);
@@ -35,6 +37,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         configurarAnimacoes();
         setAnimacao("parado");
         GerenciadorMapa.getInstancia().getMapaAtual().getSpawn(this.getClass().getSimpleName());
+        tempoDeEstado = 0f;
     }
 
     public Personagem(int vidas, String Sprite, World mundo) {
@@ -74,6 +77,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     public void setAnimacao(String nome) {
         this.animacaoAtual = animacoes.getAnimacao(nome);
         sprite.setRegion(animacaoAtual.getKeyFrame(0));
+        tempoDeEstado = 0;
     }
 
     public void setSprite() {
@@ -122,6 +126,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     }
 
     public void atualizar() {
+        tempoDeEstado += Gdx.graphics.getDeltaTime();
         setAnimacaoAtual();
     }
 
@@ -131,7 +136,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     }
 
     @Override
-    public void desenhar(SpriteBatch batch, float tempoDeEstado) {
+    public void desenhar(SpriteBatch batch) {
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);
         sprite.setRegion(frameAtual);
         sprite.setFlip(!viradoParaDireita, false);
@@ -143,13 +148,11 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     public void setAnimacaoAtual() {
         if (corpo.getLinearVelocity().x < 0.3 && corpo.getLinearVelocity().x > -0.3
                 && corpo.getLinearVelocity().y <= 0.3) {
-            setAnimacao("parado");
+            if(animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("parado"))) {
+                setAnimacao("parado");
+                return;
+            }
         }
-    }
-
-    @Override
-    public void desenhar(SpriteBatch batch) {
-        sprite.draw(batch);
     }
 
     @Override
