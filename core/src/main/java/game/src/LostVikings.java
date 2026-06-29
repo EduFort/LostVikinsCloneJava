@@ -134,6 +134,7 @@ public class LostVikings extends ApplicationAdapter {
     public void render() {
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
         if (estadoAtual == EstadoJogo.INICIO) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
                 iniciarGameplay();
@@ -144,7 +145,7 @@ public class LostVikings extends ApplicationAdapter {
             gameplay();
         } else if(estadoAtual == EstadoJogo.FINAL) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
-                iniciarGameplay();
+                reiniciarGameplay();
             }
             telas.get(1).desenhar(Gdx.graphics.getDeltaTime());
 
@@ -158,7 +159,7 @@ public class LostVikings extends ApplicationAdapter {
                 camera.seguir();
                 vikingAtual.controles();
             } else {
-                //camera.proximoJogador();
+                camera.proximoJogador();
             }
         } else {
             camera.movimentar(1);
@@ -229,6 +230,15 @@ public class LostVikings extends ApplicationAdapter {
         hud.desenhar(Gdx.graphics.getDeltaTime());
     }
 
+    public void reiniciarGameplay() {
+        if (somDeFundo != null) {
+            somDeFundo.stop();
+        }
+        if (mundo != null) {
+            mundo.dispose(); 
+        }
+        iniciarGameplay();
+    }
     @Override
     public void resize(int width, int height) {
         if (hud != null) {

@@ -22,7 +22,7 @@ public class TelaFinal extends Tela {
         super.desenhar(delta);
         String instrucao = "PRESS ENTER TO RESTART";
         layout.setText(fonte, instrucao);
-        fonte.draw(batch, instrucao, (Gdx.graphics.getWidth() / 2f) - layout.width/2f, Gdx.graphics.getHeight() - 300);
+        fonte.draw(batch, instrucao, (Gdx.graphics.getWidth() / 2f) - layout.width/2f, Gdx.graphics.getHeight() - 400);
 
         batch.end();
     }
