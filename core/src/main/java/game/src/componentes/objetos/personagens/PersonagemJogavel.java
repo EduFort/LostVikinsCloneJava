@@ -2,7 +2,6 @@ package game.src.componentes.objetos.personagens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Filter;
 import com.badlogic.gdx.physics.box2d.World;
 
@@ -171,10 +170,9 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void acaoUsar() {
         ItemColetavel item = inventario.usar();
         if (item != null) {
-            ganharVida();
-            System.out.println("Vida recuperada! Vidas: " + getVidas());
-        } else {
-            System.out.println("Sem itens no inventário.");
+            if(item.getId()==0) {
+                ganharVida();
+            }
         }
     }
 
@@ -254,11 +252,10 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     }
 
     public void coletarItem(ItemColetavel item) {
-        item.coletar();
         boolean ok = inventario.adicionar(item);
-        if (!ok)
-            System.out.println("Inventário cheio!");
-    }
+        if (ok)
+            item.interagir();
+        }
 
     public Inventario getInventario() {
         return inventario;

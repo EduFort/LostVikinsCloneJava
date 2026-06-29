@@ -113,7 +113,9 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     }
 
     public void ganharVida() {
-        vidas++;
+        if(vidas<4) {
+            vidas++;
+        }
     }
 
     public boolean estaVivo() {

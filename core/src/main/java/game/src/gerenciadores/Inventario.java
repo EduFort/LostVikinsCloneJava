@@ -1,5 +1,9 @@
 package game.src.gerenciadores;
 
+import java.util.ArrayList;
+
+import com.badlogic.gdx.graphics.Texture;
+
 import game.src.componentes.objetos.interativos.ItemColetavel;
 
 public class Inventario {
@@ -34,11 +38,16 @@ public class Inventario {
         return null;
     }
 
-    public int contarItens() {
-        int total = 0;
-        for (ItemColetavel[] linha : slots)
-            for (ItemColetavel s : linha)
-                if (s != null) total++;
-        return total;
+    public ArrayList<Texture> getTextures() {
+        ArrayList<Texture> texturas = new ArrayList<>();
+
+        for (int l = 0; l < LINHAS; l++) {
+            for (int c = 0; c < COLUNAS; c++) {
+                if (slots[l][c] != null) {
+                    texturas.add(slots[l][c].getTexture());
+                }
+            }
+        }
+        return texturas;
     }
 }

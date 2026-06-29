@@ -26,7 +26,6 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
     }
 
     public ObjetoColisivo(float x, float y, float largura, float altura) {
-        //TODO Auto-generated constructor stub
     }
 
     protected void configuraFixture() {

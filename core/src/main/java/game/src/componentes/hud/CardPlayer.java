@@ -1,5 +1,7 @@
 package game.src.componentes.hud;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -7,8 +9,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 
 import game.src.gerenciadores.GerenciadorDeAssets;
-import com.badlogic.gdx.graphics.Texture;
-import game.src.gerenciadores.Inventario;
 
 public class CardPlayer extends Table {
     private int vidasQuantidade;
@@ -26,8 +26,9 @@ public class CardPlayer extends Table {
         this.vidasQuantidade = vidasQuantidade;
         this.vidas = new Table();
         this.tipoFundo = tipo;
+        this.itens = new Table();
 
-        if(tipoFundo==0) {
+        if (tipoFundo == 0) {
             TextureRegion regiaoFundo = new TextureRegion(spritesheet, 10, 190, 78, 40);
             this.fundo = new Image(regiaoFundo);
         } else {
@@ -49,7 +50,8 @@ public class CardPlayer extends Table {
                 this.nome = "Olaf";
                 break;
             default:
-                this.regiaoPersonagem = new TextureRegion(spritesheet, 176, 56, 32, 23);;
+                this.regiaoPersonagem = new TextureRegion(spritesheet, 176, 56, 32, 23);
+                ;
                 this.nome = "";
                 break;
         }
@@ -68,36 +70,49 @@ public class CardPlayer extends Table {
             case "Olaf":
                 this.regiaoPersonagem.setRegion(104, 120, 32, 23);
                 break;
-            default: 
+            default:
                 this.regiaoPersonagem.setRegion(176, 120, 32, 23);
                 break;
         }
     }
 
-public void configurar() {
-    this.itens = new Table();
-    Stack stackPreenchimento = new Stack();
-    stackPreenchimento.add(fundo);
+    public void configurar() {
+        Stack stackPreenchimento = new Stack();
+        stackPreenchimento.add(fundo);
 
-    Table conteudoInterno = new Table();
-    conteudoInterno.left().top().padLeft(35).padTop(15);
-    if(tipoFundo==0) {
-        conteudoInterno.left().top().padLeft(35).padTop(15);
-        conteudoInterno.add(personagem).size(76, 60).padBottom(2); 
-    } else {
-        conteudoInterno.left().top().padLeft(25).padTop(15);
-        conteudoInterno.add(personagem).size(85, 60).padBottom(2); 
+        Table conteudoInterno = new Table();
+        conteudoInterno.left().top();
+
+        if (tipoFundo == 0) {
+            conteudoInterno.padLeft(33).padTop(12);
+        } else {
+            conteudoInterno.padLeft(25).padTop(12);
+        }
+
+        Table ladoEsquerdo = new Table();
+        ladoEsquerdo.left().top();
+
+        if (tipoFundo == 0) {
+            ladoEsquerdo.add(personagem).size(76, 60).left();
+        } else {
+            ladoEsquerdo.add(personagem).size(85, 60).left();
+        }
+
+        ladoEsquerdo.row();
+        ladoEsquerdo.add(vidas).left().padTop(5).padLeft(2);
+
+        Table ladoDireito = new Table();
+        ladoDireito.left().top();
+        ladoDireito.add(itens).top().left().padTop(5).padLeft(2);
+
+        conteudoInterno.add(ladoEsquerdo).top().left().padRight(1);
+        conteudoInterno.add(ladoDireito).top().left();
+
+        stackPreenchimento.add(conteudoInterno);
+        this.add(stackPreenchimento).size(192, 96);
+
+        atualizarVidas(vidasQuantidade);
     }
-    conteudoInterno.row(); 
-    conteudoInterno.add(vidas).left().padTop(2);
-    conteudoInterno.row();
-    conteudoInterno.add(itens).left().padTop(2);
-
-    stackPreenchimento.add(conteudoInterno);
-    this.add(stackPreenchimento).size(192, 96);
-    
-    atualizarVidas(vidasQuantidade);
-}
 
     public void atualizarVidas(int novasVidas) {
         this.vidasQuantidade = novasVidas;
@@ -108,19 +123,23 @@ public void configurar() {
             Image vidaImg = new Image(regiaoVida);
             vidas.add(vidaImg).size(12, 12).padRight(2);
         }
-        if(vidasQuantidade == 0) {
+        if (vidasQuantidade == 0) {
             atualizarPersonagem();
         }
         this.invalidateHierarchy();
     }
 
-    public void atualizarItens(int quantidade) {
-    itens.clearChildren();
-    Texture texFruta = GerenciadorDeAssets.getInstancia().getTexture("fruta");
-    for (int i = 0; i < quantidade; i++) {
-        Image imgFruta = new Image(texFruta);
-        itens.add(imgFruta).size(12, 12).padRight(2);
+    public void atualizarItens(ArrayList<Texture> texturas) {
+        itens.clearChildren();
+        for (int i = 0; i < texturas.size(); i++) {
+            if(texturas.get(i)!=null) {
+                Image img = new Image(texturas.get(i));
+                if (i == 2) {
+                    itens.row();
+                }
+                itens.add(img).size(40, 40).padRight(1);
+            }
+        }
+        this.invalidateHierarchy();
     }
-    this.invalidateHierarchy();
-}
 }

@@ -1,7 +1,10 @@
 package game.src.componentes.hud;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -36,9 +39,9 @@ public class InterfaceDeUsuario implements Disposable {
         this.stage.addActor(table);
     }
 
-    public void atualizarItensInventario(int indexViking, int quantidadeItens) {
+    public void atualizarItensInventario(int indexViking, ArrayList<Texture> texturas) {
         if (indexViking >= 0 && indexViking < cards.length && cards[indexViking] != null) {
-            cards[indexViking].atualizarItens(quantidadeItens);
+            cards[indexViking].atualizarItens(texturas);
         }
     }
 
