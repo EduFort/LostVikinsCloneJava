@@ -25,6 +25,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     protected boolean viradoParaDireita = true;
     protected boolean marcadoParaMorrer = false;
     protected float tempoParaMorrer;
+    protected boolean tomandoDano;
 
     public Personagem(float x, float y, int vidas, String Sprite, World mundo) {
         super(x, y, mundo);

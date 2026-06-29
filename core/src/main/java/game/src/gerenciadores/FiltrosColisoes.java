@@ -7,5 +7,6 @@ public class FiltrosColisoes {
     public static final short ESCADA = 8; // 0000000000001000
     public static final short ESCUDO = 16; // 0000000000010000
     public static final short INVENCIVEL = 32; // 0000000000100000
-    public static final short ITEM_COLETAVEL = 64; // 00000000001000000
+    public static final short ITEM_COLETAVEL = 64; // 0000000001000000
+    public static final short ESPADA = 128; // 0000000010000000
 }
