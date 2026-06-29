@@ -51,5 +51,8 @@ public class Inimigo extends Personagem implements Movimentavel {
     public void perderVida(){
         super.perderVida();
         GerenciadorDeAssets.getInstancia().getSound("acertoNoInimigo").play();
+        if(!estaVivo()) {
+            marcadoParaMorrer = true;
+        }
     }
 }
