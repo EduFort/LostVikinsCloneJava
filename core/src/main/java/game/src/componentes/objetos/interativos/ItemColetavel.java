@@ -19,11 +19,11 @@ public class ItemColetavel extends ObjetoColisivo implements Interagivel, Desenh
 
     private boolean coletado = false;
     private Sprite sprite;
-    private int id;
+    private String id;
 
-    public ItemColetavel(float x, float y, World mundo, int id) {
+    public ItemColetavel(float x, float y, World mundo, String id) {
         super(x, y, mundo);
-        Texture tex = GerenciadorDeAssets.getInstancia().getTexture("fruta");
+        Texture tex = GerenciadorDeAssets.getInstancia().getTexture(id);
         sprite = new Sprite(tex);
         sprite.setSize(1f, 1f);
         corpo.setUserData(this);
@@ -42,7 +42,7 @@ public class ItemColetavel extends ObjetoColisivo implements Interagivel, Desenh
         super.configuraFixture();
         defFixture.isSensor = true;
         defFixture.filter.categoryBits = FiltrosColisoes.ITEM_COLETAVEL;
-        defFixture.filter.maskBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
+        defFixture.filter.maskBits = (short) (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INVENCIVEL);
     }
 
     public boolean isColetado() {
@@ -99,7 +99,7 @@ public class ItemColetavel extends ObjetoColisivo implements Interagivel, Desenh
         throw new UnsupportedOperationException("Unimplemented method 'contains'");
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

@@ -91,19 +91,19 @@ public class PersonagemEscudo extends PersonagemJogavel {
                 }
             }
 
-            FixtureDef fixtureDef = new FixtureDef();
-            fixtureDef.shape = topoShape;
-            fixtureDef.friction = 0f;
-            fixtureDef.filter.categoryBits = FiltrosColisoes.ESCUDO;
+            FixtureDef fixtureEscudo = new FixtureDef();
+            fixtureEscudo.shape = topoShape;
+            fixtureEscudo.friction = 0f;
+            fixtureEscudo.filter.categoryBits = FiltrosColisoes.ESCUDO;
 
             if(escudoLevantado) {
-                fixtureDef.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+                fixtureEscudo.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
                 
             } else {
-                fixtureDef.filter.maskBits = (FiltrosColisoes.INIMIGO);
+                fixtureEscudo.filter.maskBits = (FiltrosColisoes.INIMIGO);
             }
 
-            return fixtureDef;
+            return fixtureEscudo;
     }
 
     @Override

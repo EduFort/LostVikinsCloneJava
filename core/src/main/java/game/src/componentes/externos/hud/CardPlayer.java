@@ -62,16 +62,16 @@ public class CardPlayer extends Table {
     public void atualizarPersonagem() {
         switch (this.nome) {
             case "Erik":
-                this.regiaoPersonagem.setRegion(8, 120, 32, 23);
+                this.regiaoPersonagem.setRegion(8, 118, 32, 23);
                 break;
             case "Baleog":
-                this.regiaoPersonagem.setRegion(56, 120, 32, 23);
+                this.regiaoPersonagem.setRegion(56, 118, 32, 23);
                 break;
             case "Olaf":
-                this.regiaoPersonagem.setRegion(104, 120, 32, 23);
+                this.regiaoPersonagem.setRegion(104, 118, 32, 23);
                 break;
             default:
-                this.regiaoPersonagem.setRegion(176, 120, 32, 23);
+                this.regiaoPersonagem.setRegion(176, 118, 32, 23);
                 break;
         }
     }

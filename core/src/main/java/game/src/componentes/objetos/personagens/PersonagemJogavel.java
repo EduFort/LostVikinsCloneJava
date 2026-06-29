@@ -50,10 +50,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
             if (cronometroInvencibilidade <= 0) {
                 cronometroInvencibilidade = 0;
                 tomandoDano = false; // Libera os controles do jogador
-                Filter filtroNormal = fixture.getFilterData();
-                filtroNormal.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
-                filtroNormal.maskBits = (short) (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA);
-                fixture.setFilterData(filtroNormal);
+                setColisaoPadrao();
                 corpo.setGravityScale(1);
             }
         }
@@ -126,11 +123,11 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setAnimacaoAtual() {
         super.setAnimacaoAtual();
-        if(!estaVivo()) {
+        if (!estaVivo()) {
             setAnimacao("morrendo");
             GerenciadorDeAssets.getInstancia().getSound("morte").play();
         }
-        if(tomandoDano) {
+        if (tomandoDano) {
             setAnimacao("tomandoDano");
             GerenciadorDeAssets.getInstancia().getSound("danoPersonagem").play();
             return;
@@ -169,7 +166,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void acaoUsar() {
         ItemColetavel item = inventario.usar();
         if (item != null) {
-            if(item.getId()==0) {
+            if (item.getId().equals("fruta")) {
                 ganharVida();
             }
         }
@@ -183,9 +180,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void sairEscadaCima() {
         if (escadaAtual != null) {
             if (getPosicao().y - getAltura() / 2 > escadaAtual.getPosicao().y) {
-                Filter filtro = fixture.getFilterData();
-                filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
-                fixture.setFilterData(filtro);
+                setColisaoPadrao();
                 subindoEscada = false;
                 corpo.setGravityScale(1);
                 corpo.setLinearDamping(0);
@@ -200,9 +195,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     public void sairEscada() {
         if (escadaAtual != null) {
             if (subindoEscada) {
-                Filter filtro = fixture.getFilterData();
-                filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
-                fixture.setFilterData(filtro);
                 subindoEscada = false;
                 corpo.setGravityScale(1);
                 corpo.setLinearDamping(0);
@@ -213,7 +205,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     public void subirEscada(Escada escada) {
         Filter filtro = fixture.getFilterData();
-        filtro.maskBits = (short) (FiltrosColisoes.TERRENO);
+        filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ITEM_COLETAVEL);
         fixture.setFilterData(filtro);
         subindoEscada = true;
         corpo.setGravityScale(0);
@@ -240,7 +232,8 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
         Filter filtroInvencivel = fixture.getFilterData();
         filtroInvencivel.categoryBits = FiltrosColisoes.INVENCIVEL;
-        filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO);
+        filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA
+                | FiltrosColisoes.ITEM_COLETAVEL);
         fixture.setFilterData(filtroInvencivel);
     }
 
@@ -248,9 +241,31 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         boolean ok = inventario.adicionar(item);
         if (ok)
             item.interagir();
-        }
+    }
 
     public Inventario getInventario() {
         return inventario;
+    }
+
+    public void setColisaoPadrao() {
+        Filter filtro = fixture.getFilterData();
+        filtro.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
+        filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO
+                | FiltrosColisoes.ITEM_COLETAVEL);
+        fixture.setFilterData(filtro);
+    }
+
+    @Override
+    public void perderVida(){
+        super.perderVida();
+        if (!estaVivo()) {
+            setAnimacao("morrendo");
+            com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
+                @Override
+                public void run() {
+                    marcadoParaMorrer = true;
+                }
+            }, tempoParaMorrer);
+        }
     }
 }

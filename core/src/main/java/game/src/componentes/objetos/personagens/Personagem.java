@@ -109,15 +109,6 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
 
     public void perderVida() {
         vidas--;
-        if (!estaVivo()) {
-            setAnimacao("morrendo");
-            com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
-                @Override
-                public void run() {
-                    marcadoParaMorrer = true;
-                }
-            }, tempoParaMorrer);
-        }
     }
 
     public void ganharVida() {
@@ -166,5 +157,9 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         if (sprite != null) {
             sprite.getTexture().dispose();
         }
+    }
+
+    public boolean isViradoParaDireita() {
+        return viradoParaDireita;
     }
 }

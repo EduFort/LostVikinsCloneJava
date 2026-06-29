@@ -21,7 +21,7 @@ public class Inimigo extends Personagem implements Movimentavel {
         super.configuraFixture();
         defFixture.filter.categoryBits = FiltrosColisoes.INIMIGO;
         defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO
-                | FiltrosColisoes.ESCADA | FiltrosColisoes.ESCUDO);
+                | FiltrosColisoes.ESCADA | FiltrosColisoes.ESCUDO | FiltrosColisoes.ATAQUE);
     }
 
 
@@ -50,6 +50,7 @@ public class Inimigo extends Personagem implements Movimentavel {
     @Override
     public void perderVida(){
         super.perderVida();
-        GerenciadorDeAssets.getInstancia().getSound("acertoInimigo").play();
+        GerenciadorDeAssets.getInstancia().getSound("acertoNoInimigo").play();
+        System.out.println(getVidas());
     }
 }
