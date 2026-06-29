@@ -80,7 +80,6 @@ public class ItemColetavel extends ObjetoColisivo implements Interagivel, Desenh
     public void interagir() {
         if (!coletado) {
             coletado = true;
-            corpo.setActive(false);
             GerenciadorDeAssets.getInstancia().getSound("item").play();
         }
     }

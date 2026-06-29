@@ -1,6 +1,5 @@
 package game.src.gerenciadores.escutadores;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.Contact;
 import com.badlogic.gdx.physics.box2d.ContactImpulse;
@@ -39,13 +38,13 @@ public class EscutadorContatos implements ContactListener {
 
             if (colisaoJogadorInimigo) {
 
-                System.out.println("colidiu");
+                Inimigo inimigo = userA instanceof Inimigo ? (Inimigo) userA
+                        : (userB instanceof Inimigo ? (Inimigo) userB : null);
+                PersonagemJogavel jogador = userA instanceof PersonagemJogavel ? (PersonagemJogavel) userA
+                        : (userB instanceof PersonagemJogavel ? (PersonagemJogavel) userB : null);
 
-                PersonagemJogavel jogador = null;
-                if (userA instanceof PersonagemJogavel) {
-                    jogador = (PersonagemJogavel) userA;
-                } else if (userB instanceof PersonagemJogavel) {
-                    jogador = (PersonagemJogavel) userB;
+                if (inimigo != null && jogador != null) {
+                    jogador.serAtingido();
                 }
 
                 // if(jogador instanceof PersonagemEscudo) {
@@ -54,42 +53,29 @@ public class EscutadorContatos implements ContactListener {
                 // return;
                 // }
                 // }
-
-                if (jogador != null) {
-                    jogador.serAtingido();
-                }
             }
 
             boolean colisaoJogadorItem = (userA instanceof PersonagemJogavel && userB instanceof ItemColetavel) ||
                     (userB instanceof PersonagemJogavel && userA instanceof ItemColetavel);
             if (colisaoJogadorItem) {
-                ItemColetavel item = null;
-                PersonagemJogavel jogador = null;
-                if (userA instanceof ItemColetavel) {
-                    item = (ItemColetavel) userA;
-                    jogador = (PersonagemJogavel) userB;
-                } else if (userB instanceof ItemColetavel) {
-                    item = (ItemColetavel) userB;
-                    jogador = (PersonagemJogavel) userA;
-                }
+
+                ItemColetavel item = userA instanceof ItemColetavel ? (ItemColetavel) userA
+                        : (userB instanceof ItemColetavel ? (ItemColetavel) userB : null);
+                PersonagemJogavel jogador = userA instanceof PersonagemJogavel ? (PersonagemJogavel) userA
+                        : (userB instanceof PersonagemJogavel ? (PersonagemJogavel) userB : null);
 
                 if (jogador != null && item != null && !item.isColetado()) {
-                    final PersonagemJogavel j = jogador;
-                    final ItemColetavel i = item;
-                    // guarda para processar fora do step do Box2D
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            j.coletarItem(i);
-                        }
-                    });
+                    jogador.coletarItem(item);
                 }
             }
             boolean colisaoInimigoProjetil = (userA instanceof Inimigo && userB instanceof Projetil) ||
                     (userB instanceof Inimigo && userA instanceof Projetil);
             if (colisaoInimigoProjetil) {
-                Inimigo inimigo = userA instanceof Inimigo ? (Inimigo) userA : (userB instanceof Inimigo ? (Inimigo) userB : null);
-                Projetil projetil = userA instanceof Projetil ? (Projetil) userA : (userB instanceof Projetil ? (Projetil) userB : null);
+
+                Inimigo inimigo = userA instanceof Inimigo ? (Inimigo) userA
+                        : (userB instanceof Inimigo ? (Inimigo) userB : null);
+                Projetil projetil = userA instanceof Projetil ? (Projetil) userA
+                        : (userB instanceof Projetil ? (Projetil) userB : null);
 
                 if (inimigo != null && projetil != null) {
                     projetil.marcarParaSumir();
