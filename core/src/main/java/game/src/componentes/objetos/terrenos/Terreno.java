@@ -9,9 +9,11 @@ public abstract class Terreno extends ObjetoColisivo {
 
     public Terreno(float x, float y, World mundo) {
         super(x, y, mundo);
+        corpo.setUserData(this);
     }
 
     public Terreno(Vector2 posicao, World mundo) {
         super(posicao, mundo);
+        corpo.setUserData(this);
     }
 }

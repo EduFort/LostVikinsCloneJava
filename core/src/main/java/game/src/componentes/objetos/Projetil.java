@@ -17,18 +17,22 @@ import game.src.gerenciadores.GerenciadorDeAssets;
 
 public class Projetil extends ObjetoColisivo implements Desenhavel, Sumivel{
     private Sprite sprite;
-    protected boolean marcadoParaSumir = false;
+    private boolean marcadoParaSumir = false;
+    private boolean aliado;
 
-    public Projetil(float x, float y, String Sprite, World mundo, boolean viradoParaDireita, float vel) {
+    public Projetil(float x, float y, boolean viradoParaDireita, String Sprite, World mundo, float vel, boolean aliado) {
         super(x, y, mundo);
+        this.aliado=aliado;
 
         TextureRegion textura = new TextureRegion(GerenciadorDeAssets.getInstancia().getTexture(Sprite));
         this.sprite = new Sprite(textura);
         this.sprite.setSize(9f, 9f);
+
         if (!viradoParaDireita) {
             sprite.flip(true, false);
             vel = -vel;
         }
+
         this.corpo.setGravityScale(0f);
         this.corpo.setUserData(this);
         this.corpo.setLinearVelocity(new Vector2(vel, 0));
@@ -58,7 +62,11 @@ public class Projetil extends ObjetoColisivo implements Desenhavel, Sumivel{
         defFixture.friction = 0.5f;
         defFixture.restitution = 0.0f;
         defFixture.filter.categoryBits = FiltrosColisoes.ATAQUE;
-        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO);
+        if(aliado) {
+            defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO);
+        } else {
+            defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO);
+        }
     }
 
     @Override

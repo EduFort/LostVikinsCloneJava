@@ -97,10 +97,10 @@ public class PersonagemEscudo extends PersonagemJogavel {
             fixtureEscudo.filter.categoryBits = FiltrosColisoes.ESCUDO;
 
             if(escudoLevantado) {
-                fixtureEscudo.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO);
+                fixtureEscudo.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO | FiltrosColisoes.ATAQUE);
                 
             } else {
-                fixtureEscudo.filter.maskBits = (FiltrosColisoes.INIMIGO);
+                fixtureEscudo.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.ATAQUE);
             }
 
             return fixtureEscudo;

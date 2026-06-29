@@ -7,7 +7,7 @@ import com.badlogic.gdx.physics.box2d.World;
 import game.src.gerenciadores.FiltrosColisoes;
 import game.src.gerenciadores.GerenciadorMapa;
 
-public class Plataforma extends Terreno{
+public class Plataforma extends Terreno {
 
     public Plataforma(float x, float y, World mundo) {
         super(x, y, mundo);
@@ -27,10 +27,11 @@ public class Plataforma extends Terreno{
         super.configuraFixture();
 
         defFixture.filter.categoryBits = FiltrosColisoes.TERRENO;
-        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO | FiltrosColisoes.INVENCIVEL);
+        defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.INIMIGO
+                | FiltrosColisoes.INVENCIVEL | FiltrosColisoes.ATAQUE);
     }
 
-    @Override    
+    @Override
     protected Shape defineFormato() {
         return GerenciadorMapa.getInstancia().getMapaAtual().getFormatoColisao();
     }
@@ -46,6 +47,5 @@ public class Plataforma extends Terreno{
         // TODO Auto-generated method stub
         return 0;
     }
-    
-    
+
 }

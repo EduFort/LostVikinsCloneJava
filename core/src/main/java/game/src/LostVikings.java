@@ -201,11 +201,9 @@ public class LostVikings extends ApplicationAdapter {
                     Projetil flecha = new Projetil(
                             baleog.getCorpo().getPosition().x,
                             baleog.getCorpo().getPosition().y,
-                            "fruta",
-                            mundo,
                             baleog.isViradoParaDireita(),
-                            15f
-                    );
+                            "fruta", mundo,
+                            15f, true);
 
                     objetosDeJogo.add(flecha);
                     baleog.resetarDisparo();
@@ -246,7 +244,7 @@ public class LostVikings extends ApplicationAdapter {
         batch.end();
 
         hud.desenhar(Gdx.graphics.getDeltaTime());
-        
+
     }
 
     public void reiniciarGameplay() {

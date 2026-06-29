@@ -11,6 +11,7 @@ import game.src.componentes.objetos.Projetil;
 import game.src.componentes.objetos.interativos.ItemColetavel;
 import game.src.componentes.objetos.personagens.PersonagemJogavel;
 import game.src.componentes.objetos.personagens.inimigos.Inimigo;
+import game.src.componentes.objetos.terrenos.Terreno;
 
 public class EscutadorContatos implements ContactListener {
 
@@ -80,6 +81,20 @@ public class EscutadorContatos implements ContactListener {
                 if (inimigo != null && projetil != null) {
                     projetil.marcarParaSumir();
                     inimigo.perderVida();
+                }
+            }
+
+            boolean colisaoMapaProjetil = (userA instanceof Terreno && userB instanceof Projetil) ||
+                    (userB instanceof Terreno && userA instanceof Projetil);
+            if (colisaoMapaProjetil) {
+
+                Terreno mapa = userA instanceof Terreno ? (Terreno) userA
+                        : (userB instanceof Terreno ? (Terreno) userB : null);
+                Projetil projetil = userA instanceof Projetil ? (Projetil) userA
+                        : (userB instanceof Projetil ? (Projetil) userB : null);
+
+                if (mapa != null && projetil != null) {
+                    projetil.marcarParaSumir();
                 }
             }
         }
