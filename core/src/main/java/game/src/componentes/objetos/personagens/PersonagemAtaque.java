@@ -6,6 +6,8 @@ public class PersonagemAtaque extends PersonagemJogavel {
 
     public PersonagemAtaque(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
+        tempoParaMorrer=2;
+        tempoParaMorrer*=0.8;
     }
     
     @Override
@@ -20,5 +22,6 @@ public class PersonagemAtaque extends PersonagemJogavel {
         animacoes.adicionarAnimacao("caindo", 13, 85, 8, 0.1f);
         animacoes.adicionarAnimacao("escalando", 13, 242, 4, 0.8f);
         animacoes.adicionarAnimacao("tomandoDano", 11, 513, 1, 0.9f);
+        animacoes.adicionarAnimacao("morrendo", 346, 130, 2, 0.9f);
     }
 }

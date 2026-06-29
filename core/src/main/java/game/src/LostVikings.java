@@ -25,6 +25,8 @@ import game.src.componentes.objetos.personagens.inimigos.Inimigo;
 import game.src.componentes.objetos.personagens.inimigos.Mumia;
 import game.src.componentes.objetos.terrenos.Plataforma;
 import game.src.componentes.objetos.terrenos.Terreno;
+import game.src.componentes.telas.Tela;
+import game.src.componentes.telas.TelaFinal;
 import game.src.componentes.telas.TelaInicial;
 import game.src.gerenciadores.GerenciadorDeAssets;
 import game.src.gerenciadores.GerenciadorInterativos;
@@ -43,7 +45,7 @@ public class LostVikings extends ApplicationAdapter {
     private CameraDeJogo camera;
     private InterfaceDeUsuario hud;
     private ArrayList<PersonagemJogavel> personagensJogaveis;
-    private TelaInicial telaInicial;
+    private ArrayList<Tela> telas;
     private ArrayList<Inimigo> inimigos;
     private ArrayList<Personagem> personagens;
     private ArrayList<Terreno> terrenos;
@@ -70,7 +72,9 @@ public class LostVikings extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         carregaRecursos();
-        telaInicial = new TelaInicial(batch);
+        telas = new ArrayList<Tela>();
+        telas.add(new TelaInicial(batch));
+        telas.add(new TelaFinal(batch));
     }
 
     private void iniciarGameplay() {
@@ -102,6 +106,7 @@ public class LostVikings extends ApplicationAdapter {
 
         objetosDeJogo.addAll(personagens);
         objetosDeJogo.addAll(terrenos);
+        objetosDeJogo.addAll(itens);
 
         desenhaveis.addAll(personagens);
 
@@ -129,15 +134,20 @@ public class LostVikings extends ApplicationAdapter {
     public void render() {
         Gdx.gl.glClearColor(0.3843f, 0.1882f, 0.6902f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
         if (estadoAtual == EstadoJogo.INICIO) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
                 iniciarGameplay();
             }
-            telaInicial.desenhar(Gdx.graphics.getDeltaTime());
+            telas.get(0).desenhar(Gdx.graphics.getDeltaTime());
 
         } else if (estadoAtual == EstadoJogo.JOGANDO) {
             gameplay();
+        } else if(estadoAtual == EstadoJogo.FINAL) {
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
+                iniciarGameplay();
+            }
+            telas.get(1).desenhar(Gdx.graphics.getDeltaTime());
+
         }
     }
 
@@ -148,7 +158,7 @@ public class LostVikings extends ApplicationAdapter {
                 camera.seguir();
                 vikingAtual.controles();
             } else {
-                camera.proximoJogador();
+                //camera.proximoJogador();
             }
         } else {
             camera.movimentar(1);
@@ -164,8 +174,13 @@ public class LostVikings extends ApplicationAdapter {
         mundo.step(1 / 60f, 6, 2);
 
         for (Personagem personagem : personagens) {
-            if (personagem.estaMarcadoParaMorrer()) {
+            if (personagem.estaMarcadoParaSumir()) {
                 personagem.sumir(mundo);
+            }
+        }
+        for (ItemColetavel item : itens) {
+            if (item.estaMarcadoParaSumir()) {
+                item.sumir(mundo);
             }
         }
 
@@ -180,7 +195,7 @@ public class LostVikings extends ApplicationAdapter {
         }
 
         if (!temAlguemVivo) {
-            estadoAtual = EstadoJogo.INICIO;
+            estadoAtual = EstadoJogo.FINAL;
         }
 
         camera.update();
@@ -201,7 +216,7 @@ public class LostVikings extends ApplicationAdapter {
         batch.begin();
 
         for (Personagem personagem : personagens) {
-            if (personagem.getVidas() > 0) {
+            if (!personagem.estaMarcadoParaSumir()) {
                 personagem.desenhar(batch, tempoDeEstado);
             }
         }
@@ -246,6 +261,7 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Mumia");
         GerenciadorDeAssets.getInstancia().loadTexture("HUD");
         GerenciadorDeAssets.getInstancia().loadTexture("Fundo");
+        GerenciadorDeAssets.getInstancia().loadTexture("final");
         GerenciadorDeAssets.getInstancia().loadTexture("fruta");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();

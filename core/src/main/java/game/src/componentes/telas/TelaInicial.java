@@ -2,23 +2,17 @@ package game.src.componentes.telas;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import game.src.gerenciadores.GerenciadorDeAssets;
 
-public class TelaInicial {
-    private SpriteBatch batch;
-    private Texture fundo;
-    private BitmapFont fonteTitulo;
-    private BitmapFont fonteInstrucao;
-    private GlyphLayout layout;
+public class TelaInicial extends Tela {
+    protected BitmapFont fonteTitulo;
+    protected BitmapFont fonteInstrucao;
 
     public TelaInicial(SpriteBatch batch) {
-        this.batch = batch;
+        super(batch);
         this.fundo = GerenciadorDeAssets.getInstancia().getTexture("Fundo");
-        this.layout = new GlyphLayout();
 
         this.fonteTitulo = new BitmapFont(Gdx.files.internal("KarenBook.fnt"));
         fonteTitulo.setColor(Color.valueOf("D1B062"));
@@ -30,9 +24,7 @@ public class TelaInicial {
     }
 
     public void desenhar(float delta) {
-        batch.begin();
-        batch.draw(fundo, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-
+        super.desenhar(delta);
         String titulo = "THE LOST VIKINGS\n (Better Version)";
         layout.setText(fonteTitulo, titulo);
         fonteTitulo.draw(batch, titulo, (Gdx.graphics.getWidth() / 2f)-layout.width/2f, Gdx.graphics.getHeight() - 100);

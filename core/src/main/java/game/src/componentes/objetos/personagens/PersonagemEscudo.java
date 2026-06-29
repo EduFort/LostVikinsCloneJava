@@ -15,6 +15,8 @@ public class PersonagemEscudo extends PersonagemJogavel {
 
     public PersonagemEscudo(float x, float y, int vidas, String sprite, World mundo) {
         super(x, y, vidas, sprite, mundo);
+        tempoParaMorrer=4;
+        tempoParaMorrer*=0.8;
     }
 
     @Override

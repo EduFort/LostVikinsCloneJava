@@ -24,6 +24,7 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     private int vidas;
     protected boolean viradoParaDireita = true;
     protected boolean marcadoParaMorrer = false;
+    protected float tempoParaMorrer;
 
     public Personagem(float x, float y, int vidas, String Sprite, World mundo) {
         super(x, y, mundo);
@@ -108,12 +109,18 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
     public void perderVida() {
         vidas--;
         if (!estaVivo()) {
-            marcadoParaMorrer = true;
+            setAnimacao("morrendo");
+            com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
+                @Override
+                public void run() {
+                    marcadoParaMorrer = true;
+                }
+            }, tempoParaMorrer);
         }
     }
 
     public void ganharVida() {
-        if(vidas<4) {
+        if (vidas < 4) {
             vidas++;
         }
     }
@@ -126,10 +133,11 @@ public class Personagem extends ObjetoColisivo implements Animado, Sumivel {
         setAnimacaoAtual();
     }
 
-    public boolean estaMarcadoParaMorrer() {
+    @Override
+    public boolean estaMarcadoParaSumir() {
         return marcadoParaMorrer;
     }
-    
+
     @Override
     public void desenhar(SpriteBatch batch, float tempoDeEstado) {
         TextureRegion frameAtual = animacaoAtual.getKeyFrame(tempoDeEstado, true);

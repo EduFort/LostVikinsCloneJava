@@ -233,11 +233,6 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
         perderVida();
 
-        if (!estaVivo()) {
-            setAnimacao("morrendo");
-            return;
-        }
-
         cronometroInvencibilidade = 1.f;
         tomandoDano = true;
 

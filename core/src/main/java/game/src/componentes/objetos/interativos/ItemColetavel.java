@@ -102,4 +102,9 @@ public class ItemColetavel extends ObjetoColisivo implements Interagivel, Desenh
     public int getId() {
         return id;
     }
+
+    @Override
+    public boolean estaMarcadoParaSumir() {
+        return isColetado();
+    }
 }
