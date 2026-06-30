@@ -25,7 +25,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
         animacoes.adicionarAnimacao("tomandoDano", 11, 513, 1, 0.9f);
         animacoes.adicionarAnimacao("morrendo", 355, 134, 2, 0.9f);
         animacoes.adicionarAnimacao("espadando", 12, 165, 4, 142, 0.4f);
-        animacoes.adicionarAnimacao("atirando", 12, 165, 4, 1f);
+        animacoes.adicionarAnimacao("atirando", 14, 127, 8, 296, 0.2f);
     }
 
     @Override

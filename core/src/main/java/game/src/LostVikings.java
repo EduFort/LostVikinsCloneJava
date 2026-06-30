@@ -12,6 +12,7 @@ import com.badlogic.gdx.physics.box2d.Box2DDebugRenderer;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.externos.CameraDeJogo;
+import game.src.componentes.externos.Saida;
 import game.src.componentes.externos.hud.InterfaceDeUsuario;
 import game.src.componentes.externos.telas.Tela;
 import game.src.componentes.externos.telas.TelaFinal;
@@ -53,6 +54,7 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<Terreno> terrenos;
     private ArrayList<Escada> escadas;
     private ArrayList<Desenhavel> desenhaveis;
+    private Saida saida;
     private ArrayList<Sumivel> sumiveis;
 
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
@@ -128,6 +130,8 @@ public class LostVikings extends ApplicationAdapter {
         somDeFundo.setLooping(true);
         somDeFundo.setVolume(0.3f);
         somDeFundo.play();
+
+        saida = new Saida(0f, 0f, mundo);
 
         estadoAtual = EstadoJogo.JOGANDO;
 

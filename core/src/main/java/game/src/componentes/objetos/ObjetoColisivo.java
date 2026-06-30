@@ -25,9 +25,6 @@ public abstract class ObjetoColisivo implements ObjetoBidimensional {
         criaCorpo(mundo);
     }
 
-    public ObjetoColisivo(float x, float y, float largura, float altura) {
-    }
-
     protected void configuraFixture() {
         defFixture = new FixtureDef();
     }
