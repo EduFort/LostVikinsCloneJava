@@ -19,9 +19,28 @@ import game.src.gerenciadores.FiltrosColisoes;
 
 public class EscutadorContatos implements ContactListener {
 
-	@Override
-	public void endContact(Contact contact) {
-	}
+        @Override
+        public void endContact(Contact contact) {
+                Fixture fixtureA = contact.getFixtureA();
+                Fixture fixtureB = contact.getFixtureB();
+
+                Body corpoA = fixtureA.getBody();
+                Body corpoB = fixtureB.getBody();
+
+                // Verifica se ambos têm UserData
+                if (corpoA.getUserData() != null && corpoB.getUserData() != null) {
+
+                        Object userA = corpoA.getUserData();
+                        Object userB = corpoB.getUserData();
+
+                        boolean colisaoSaida = (userA instanceof Saida && userB instanceof PersonagemJogavel) ||
+                                        (userB instanceof Saida && userA instanceof PersonagemJogavel);
+
+                        if (colisaoSaida) {
+                                processarSaida(userA, userB, false);
+                        }
+                }
+        }
 
 	@Override
 	public void beginContact(Contact contact) {
@@ -74,13 +93,14 @@ public class EscutadorContatos implements ContactListener {
 					(userB instanceof Saida && userA instanceof PersonagemJogavel);
 
 			if (colisaoSaida) {
-				processarSaida(userA, userB);
+				processarSaida(userA, userB, true);
 			}
 		}
 	}
 
 	@Override
 	public void postSolve(Contact contact, ContactImpulse impulse) {
+
 	}
 
 	@Override
@@ -173,13 +193,20 @@ public class EscutadorContatos implements ContactListener {
 		}
 	}
 
-	private void processarSaida(Object userA, Object userB) {
-		System.out.println("Colisão com a saída detectada!");
-		Saida saida = userA instanceof Saida ? (Saida) userA
-				: (userB instanceof Saida ? (Saida) userB : null);
+        private void processarSaida(Object userA, Object userB, boolean entrou) {
+                Saida saida = userA instanceof Saida ? (Saida) userA
+                                : (userB instanceof Saida ? (Saida) userB : null);
+                PersonagemJogavel jogador = userA instanceof PersonagemJogavel
+                                ? (PersonagemJogavel) userA
+                                : (userB instanceof PersonagemJogavel ? (PersonagemJogavel) userB
+                                                : null);
 
-		if (saida != null) {
-			saida.adicionarPlayer();
-		}
-	}
+                if (saida != null && jogador != null) {
+                        if (entrou) {
+                                saida.adicionarPlayer(jogador);
+                        }else {
+                                saida.retirarPlayer(jogador);
+                        }
+                }
+        }
 }

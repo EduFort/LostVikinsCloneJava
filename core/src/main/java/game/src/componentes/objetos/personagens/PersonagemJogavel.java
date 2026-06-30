@@ -215,7 +215,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
     public void subirEscada(Escada escada) {
         Filter filtro = fixture.getFilterData();
-        filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ITEM_COLETAVEL);
+        filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.SENSOR);
         fixture.setFilterData(filtro);
         subindoEscada = true;
         corpo.setGravityScale(0);
@@ -242,7 +242,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
 
         Filter filtroInvencivel = fixture.getFilterData();
         filtroInvencivel.categoryBits = FiltrosColisoes.INVENCIVEL;
-        filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA
+        filtroInvencivel.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.SENSOR
                 | FiltrosColisoes.ITEM_COLETAVEL);
         fixture.setFilterData(filtroInvencivel);
     }
