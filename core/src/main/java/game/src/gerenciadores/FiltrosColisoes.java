@@ -9,4 +9,5 @@ public class FiltrosColisoes {
     public static final short INVENCIVEL = 32; // 0000000000100000
     public static final short ITEM_COLETAVEL = 64; // 0000000001000000
     public static final short ATAQUE = 128; // 0000000010000000
+    public static final short SENSOR = 256; // 0000000100000000
 }
