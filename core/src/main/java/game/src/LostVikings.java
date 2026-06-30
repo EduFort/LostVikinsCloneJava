@@ -196,7 +196,7 @@ public class LostVikings extends ApplicationAdapter {
                             baleog.getCorpo().getPosition().x,
                             baleog.getCorpo().getPosition().y,
                             baleog.isViradoParaDireita(),
-                            "fruta", mundo, 15f, true);
+                            "flecha", mundo, 15f, true);
 
                     objetosDeJogo.add(flecha);
                     sumiveis.add(flecha);
@@ -292,6 +292,7 @@ public class LostVikings extends ApplicationAdapter {
         GerenciadorDeAssets.getInstancia().loadTexture("Fundo");
         GerenciadorDeAssets.getInstancia().loadTexture("final");
         GerenciadorDeAssets.getInstancia().loadTexture("fruta");
+        GerenciadorDeAssets.getInstancia().loadTexture("flecha");
         carregaSons();
         GerenciadorDeAssets.getInstancia().finishLoading();
     }

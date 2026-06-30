@@ -2,6 +2,8 @@ package game.src.componentes.objetos.personagens;
 
 import com.badlogic.gdx.physics.box2d.World;
 
+import game.src.gerenciadores.GerenciadorDeAssets;
+
 public class PersonagemAtaque extends PersonagemJogavel {
     private boolean atacando = false;
     private boolean dispararProjetil = false;
@@ -56,6 +58,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
     public void acaoDePersonagem1() {
         if (!atacando) {
             setAnimacao("espadando");
+            GerenciadorDeAssets.getInstancia().getSound("espada").play();
             animacaoAtual.setPlayMode(com.badlogic.gdx.graphics.g2d.Animation.PlayMode.NORMAL); 
             atacando = true;
             com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
@@ -71,6 +74,7 @@ public class PersonagemAtaque extends PersonagemJogavel {
     public void acaoDePersonagem2() {
         if (!atacando) {
             setAnimacao("atirando");
+            GerenciadorDeAssets.getInstancia().getSound("flecha").play();
             animacaoAtual.setPlayMode(com.badlogic.gdx.graphics.g2d.Animation.PlayMode.NORMAL);
             atacando = true;
             com.badlogic.gdx.utils.Timer.schedule(new com.badlogic.gdx.utils.Timer.Task() {
