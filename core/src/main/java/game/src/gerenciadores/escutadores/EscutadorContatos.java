@@ -129,7 +129,6 @@ public class EscutadorContatos implements ContactListener {
 				PersonagemEscudo jogadorEscudo = (PersonagemEscudo) jogador;
 				if (!jogadorEscudo.escudoLevantado()
 						&& fixtureJogador.getFilterData().categoryBits == FiltrosColisoes.ESCUDO) {
-					inimigo.perderVida();
 					return;
 				}
 			}

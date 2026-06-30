@@ -19,31 +19,31 @@ import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.objetos.interativos.Escada;
 
-public class Mapa{
+public class Mapa {
 
     private TiledMap mapa;
     private OrthogonalTiledMapRenderer renderizador;
     private java.util.Map<String, Vector2> spawns;
 
-    public Mapa(TiledMap mapa){
+    public Mapa(TiledMap mapa) {
         this.mapa = mapa;
         this.renderizador = new OrthogonalTiledMapRenderer(mapa, 1 / 16f);
         this.spawns = new java.util.HashMap<String, Vector2>();
         leSpawns();
     }
 
-    public void setCamera(CameraDeJogo camera){
+    public void setCamera(CameraDeJogo camera) {
         this.renderizador.setView(camera);
     }
 
-    public void renderizar(){
+    public void renderizar() {
         this.renderizador.render();
     }
 
-    private void leSpawns(){
+    private void leSpawns() {
         MapLayer layer = this.mapa.getLayers().get("Spawns");
         for (MapObject objeto : layer.getObjects()) {
-            if(objeto instanceof RectangleMapObject){
+            if (objeto instanceof RectangleMapObject) {
                 RectangleMapObject retanguloObjeto = (RectangleMapObject) objeto;
                 Vector2 posicao = new Vector2();
                 posicao = retanguloObjeto.getRectangle().getCenter(posicao);
@@ -51,16 +51,15 @@ public class Mapa{
                 posicao.x += 0.5f;
                 posicao.y += 0.5f;
                 spawns.put(objeto.getName().trim(), posicao);
-                
             }
         }
     }
 
-    public Vector2 getSpawn(String nome){
+    public Vector2 getSpawn(String nome) {
         return spawns.get(nome);
     }
 
-    public Rectangle getSaida(){
+    public Rectangle getSaida() {
         MapLayer layer = this.mapa.getLayers().get("Sensores");
         MapObjects objetos = layer.getObjects();
         for (MapObject objeto : objetos) {
@@ -83,7 +82,7 @@ public class Mapa{
         }
         return null;
     }
-    
+
     public Shape getFormatoColisao() {
         MapLayer layer = this.mapa.getLayers().get("Colisoes");
         MapObjects objetos = layer.getObjects();
@@ -92,8 +91,12 @@ public class Mapa{
                 if (objeto instanceof PolylineMapObject) {
                     PolylineMapObject mapPolyline = (PolylineMapObject) objeto;
                     Polyline polyne = mapPolyline.getPolyline();
-                    float[] vertices = polyne.getVertices();
-                    for(int i = 0; i < vertices.length; i++){
+
+                    float[] verticesOriginais = polyne.getVertices();
+
+                    float[] vertices = java.util.Arrays.copyOf(verticesOriginais, verticesOriginais.length);
+
+                    for (int i = 0; i < vertices.length; i++) {
                         vertices[i] = vertices[i] / 16f;
                     }
                     ChainShape formato = new ChainShape();
@@ -108,12 +111,12 @@ public class Mapa{
         return null;
     }
 
-    public ArrayList<Escada> criaEscadas(World mundo){
+    public ArrayList<Escada> criaEscadas(World mundo) {
         MapLayer layer = this.mapa.getLayers().get("Escadas");
         MapObjects objetos = layer.getObjects();
         ArrayList<Escada> escadas = new ArrayList<Escada>();
         for (MapObject objeto : objetos) {
-            if(objeto instanceof RectangleMapObject){
+            if (objeto instanceof RectangleMapObject) {
                 RectangleMapObject retanguloObjeto = (RectangleMapObject) objeto;
                 Vector2 posicao = new Vector2();
                 retanguloObjeto.getRectangle().getPosition(posicao);

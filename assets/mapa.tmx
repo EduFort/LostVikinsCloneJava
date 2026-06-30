@@ -185,12 +185,12 @@
   <object id="49" name="Mumia" type="Spawn" x="288" y="336" width="16" height="16"/>
   <object id="61" name="PersonagemSalto" x="32" y="576" width="16" height="16"/>
  </objectgroup>
- <objectgroup name="Colisoes" visible="0">
+ <objectgroup name="Colisoes">
   <object id="57" name="ColisoesMapa" x="0" y="640">
    <polyline points="0,0 0,-48 96,-48 96,0 176,0 176,-48 256,-48 256,-192 416,-192 416,-272 336,-272 336,-288 480,-288 480,-448 384,-448 384,-320 368,-320 368,-448 288,-448 288,-288 304,-288 304,-272 176,-272 176,-288 240,-288 240,-336 272,-368 272,-448 48,-448 48,-336 96,-336 96,-320 64,-320 48,-320 48,-288 144,-288 144,-272 48,-272 48,-192 224,-192 224,-160 0,-160 0,-48"/>
   </object>
  </objectgroup>
- <objectgroup name="Escadas" visible="0">
+ <objectgroup name="Escadas">
   <object id="70" name="Corpo" x="144" y="352" width="32" height="96"/>
   <object id="73" name="Corpo" x="304" y="352" width="32" height="96"/>
   <object id="75" name="Corpo" x="224" y="448" width="32" height="144"/>

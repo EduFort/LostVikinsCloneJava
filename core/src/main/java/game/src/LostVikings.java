@@ -60,18 +60,22 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
     private ArrayList<ItemColetavel> itens;
 
+    private String mapaAtual;
+
     Box2DDebugRenderer debugRenderer;
 
     Music somDeFundo;
+
+    private EstadoJogo estadoAtual = EstadoJogo.INICIO;
 
     private enum EstadoJogo {
         INICIO, JOGANDO, FINAL
     }
 
-    private EstadoJogo estadoAtual = EstadoJogo.INICIO;
 
     @Override
     public void create() {
+        mapaAtual = "mapa";
         batch = new SpriteBatch();
         carregaRecursos();
         telas = new ArrayList<Tela>();
@@ -150,6 +154,10 @@ public class LostVikings extends ApplicationAdapter {
 
         } else if (estadoAtual == EstadoJogo.JOGANDO) {
             gameplay();
+            if(saida.todosSairam) {
+                mapaAtual = "fase1";
+                estadoAtual = EstadoJogo.FINAL;
+            }
         } else if (estadoAtual == EstadoJogo.FINAL) {
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
                 reiniciarGameplay();
@@ -255,7 +263,7 @@ public class LostVikings extends ApplicationAdapter {
         }
 
         GerenciadorInterativos.getInstancia().getEscadas().clear();
-        iniciarGameplay("mapa");
+        iniciarGameplay(mapaAtual);
     }
 
     @Override
@@ -284,6 +292,7 @@ public class LostVikings extends ApplicationAdapter {
 
     private void carregaRecursos() {
         GerenciadorDeAssets.getInstancia().loadMap("mapa");
+        GerenciadorDeAssets.getInstancia().loadMap("fase1");
         GerenciadorDeAssets.getInstancia().loadTexture("Erik");
         GerenciadorDeAssets.getInstancia().loadTexture("Baleog");
         GerenciadorDeAssets.getInstancia().loadTexture("Olaf");

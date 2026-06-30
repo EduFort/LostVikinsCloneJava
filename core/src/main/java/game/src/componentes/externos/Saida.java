@@ -13,6 +13,7 @@ import game.src.gerenciadores.GerenciadorMapa;
 public class Saida extends Sensor {
     Rectangle areaSaida;
     ArrayList<PersonagemJogavel> jogadores;
+    public boolean todosSairam;
 
     public Saida(float x, float y, World mundo) {
         super(x, y, mundo);
@@ -43,14 +44,11 @@ public class Saida extends Sensor {
             jogadores.add(jogador);
         }
         if(jogadores.size() >= 3) {
-            //GerenciadorMapa.getInstancia().getMapaAtual().proximoMapa();
-            System.out.println("Todos os players chegaram na saída! Próximo mapa!");
-            System.out.println("Players na saída: " + jogadores.size());
+            todosSairam = true;
         }
     }
 
     public void retirarPlayer(PersonagemJogavel jogador) {
         jogadores.remove(jogador);
-        System.out.println("Player saiu da saída. Players restantes: " + jogadores.size());
     }
 }
