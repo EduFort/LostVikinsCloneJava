@@ -34,10 +34,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     protected void configuraFixture() {
         super.configuraFixture();
-        defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
-        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO
-                | FiltrosColisoes.ESCADA | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE);
-
+        setColisaoPadrao();
     }
 
     @Override
@@ -261,7 +258,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         Filter filtro = fixture.getFilterData();
         filtro.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
         filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO
-                | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE);
+                | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE | FiltrosColisoes.ESCUDO );
         fixture.setFilterData(filtro);
     }
 

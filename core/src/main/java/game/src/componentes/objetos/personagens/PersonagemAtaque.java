@@ -90,4 +90,8 @@ public class PersonagemAtaque extends PersonagemJogavel {
     public void resetarDisparo() {
         this.dispararProjetil = false;
     }
+
+    public boolean getAtacando() {
+        return atacando;
+    }
 }

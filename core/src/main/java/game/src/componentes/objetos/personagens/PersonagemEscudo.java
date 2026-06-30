@@ -133,4 +133,8 @@ public class PersonagemEscudo extends PersonagemJogavel {
         acaoDePersonagem1();
     }
 
+    public boolean escudoLevantado() {
+        return escudoLevantado;
+    }
+
 }
