@@ -34,7 +34,10 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     protected void configuraFixture() {
         super.configuraFixture();
-        setColisaoPadrao();
+        defFixture.filter.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
+        defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO
+                | FiltrosColisoes.ESCADA | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE
+                | FiltrosColisoes.ESCUDO);
     }
 
     @Override
@@ -51,7 +54,7 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
                 corpo.setGravityScale(1);
             }
         }
-        if(subindoEscada && corpo.getLinearVelocity().y > 0.1f) {
+        if (subindoEscada && corpo.getLinearVelocity().y > 0.1f) {
             sairEscadaCima();
         }
     }
@@ -122,12 +125,12 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
     @Override
     public void setAnimacaoAtual() {
         super.setAnimacaoAtual();
-        if(!estaVivo() && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("morrendo"))) {
+        if (!estaVivo() && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("morrendo"))) {
             setAnimacao("morrendo");
             GerenciadorDeAssets.getInstancia().getSound("morte").play();
             return;
         }
-        if(tomandoDano && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("tomandoDano"))) {
+        if (tomandoDano && animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("tomandoDano"))) {
             setAnimacao("tomandoDano");
             GerenciadorDeAssets.getInstancia().getSound("danoPersonagem").play();
             return;
@@ -138,13 +141,13 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         }
         if ((corpo.getLinearVelocity().x > 0.3 || corpo.getLinearVelocity().x < -0.3)
                 && Math.abs(corpo.getLinearVelocity().y) < 0.01f) {
-            if(animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("andando"))) {
+            if (animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("andando"))) {
                 setAnimacao("andando");
                 return;
             }
         }
         if (corpo.getLinearVelocity().y < -0.1f) {
-            if(animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("caindo"))) {
+            if (animacaoAtual != null && !animacaoAtual.equals(animacoes.getAnimacao("caindo"))) {
                 setAnimacao("caindo");
                 return;
             }
@@ -258,12 +261,12 @@ public class PersonagemJogavel extends Personagem implements Controlavel, Movime
         Filter filtro = fixture.getFilterData();
         filtro.categoryBits = FiltrosColisoes.PERSONAGEM_JOGAVEL;
         filtro.maskBits = (short) (FiltrosColisoes.TERRENO | FiltrosColisoes.ESCADA | FiltrosColisoes.INIMIGO
-                | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE | FiltrosColisoes.ESCUDO );
+                | FiltrosColisoes.ITEM_COLETAVEL | FiltrosColisoes.ATAQUE | FiltrosColisoes.ESCUDO);
         fixture.setFilterData(filtro);
     }
 
     @Override
-    public void perderVida(){
+    public void perderVida() {
         super.perderVida();
         if (!estaVivo()) {
             setAnimacao("morrendo");
