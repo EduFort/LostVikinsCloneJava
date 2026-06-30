@@ -11,26 +11,30 @@ import com.badlogic.gdx.physics.box2d.Shape;
 import com.badlogic.gdx.physics.box2d.World;
 
 import game.src.componentes.interfaces.Desenhavel;
-import game.src.componentes.interfaces.Sumivel;
 import game.src.gerenciadores.FiltrosColisoes;
 import game.src.gerenciadores.GerenciadorDeAssets;
 
-public class Projetil extends ObjetoColisivo implements Desenhavel, Sumivel{
+public class Projetil extends ObjetoColisivo implements Desenhavel{
     private Sprite sprite;
     private boolean marcadoParaSumir = false;
     private boolean aliado;
 
     public Projetil(float x, float y, boolean viradoParaDireita, String Sprite, World mundo, float vel, boolean aliado) {
+        if (!viradoParaDireita) {
+            x-=0.6;
+            vel = -vel;
+        } else {
+            x+=0.6;
+        }
         super(x, y, mundo);
         this.aliado=aliado;
 
         TextureRegion textura = new TextureRegion(GerenciadorDeAssets.getInstancia().getTexture(Sprite));
         this.sprite = new Sprite(textura);
-        this.sprite.setSize(9f, 9f);
+        this.sprite.setSize(1f, 1f);
 
         if (!viradoParaDireita) {
             sprite.flip(true, false);
-            vel = -vel;
         }
 
         this.corpo.setGravityScale(0f);

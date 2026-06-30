@@ -18,6 +18,7 @@ import game.src.componentes.externos.telas.Tela;
 import game.src.componentes.externos.telas.TelaFinal;
 import game.src.componentes.externos.telas.TelaInicial;
 import game.src.componentes.interfaces.Desenhavel;
+import game.src.componentes.interfaces.Sumivel;
 import game.src.componentes.objetos.ObjetoDeJogo;
 import game.src.componentes.objetos.Projetil;
 import game.src.componentes.objetos.interativos.Escada;
@@ -54,6 +55,7 @@ public class LostVikings extends ApplicationAdapter {
     private ArrayList<Escada> escadas;
     private ArrayList<Desenhavel> desenhaveis;
     private Saida saida;
+    private ArrayList<Sumivel> sumiveis;
 
     private ArrayList<ObjetoDeJogo> objetosDeJogo;
     private ArrayList<ItemColetavel> itens;
@@ -87,6 +89,7 @@ public class LostVikings extends ApplicationAdapter {
         objetosDeJogo = new ArrayList<ObjetoDeJogo>();
         desenhaveis = new ArrayList<Desenhavel>();
         itens = new ArrayList<ItemColetavel>();
+        sumiveis = new ArrayList<Sumivel>();
 
         GerenciadorMapa.getInstancia().carregaMapa(nomeMapa);
         GerenciadorMapa.getInstancia().setMapaAtual(nomeMapa);
@@ -110,6 +113,9 @@ public class LostVikings extends ApplicationAdapter {
         objetosDeJogo.addAll(itens);
 
         desenhaveis.addAll(personagens);
+        desenhaveis.addAll(itens);
+        sumiveis.addAll(personagens);
+        sumiveis.addAll(itens);
 
         batch = new SpriteBatch();
         camera = new CameraDeJogo(personagensJogaveis);
@@ -175,25 +181,12 @@ public class LostVikings extends ApplicationAdapter {
 
         mundo.step(1 / 60f, 6, 2);
 
-        for (Personagem personagem : personagens) {
-            if (personagem.estaMarcadoParaSumir()) {
-                personagem.sumir(mundo);
-            }
-        }
-        for (ItemColetavel item : itens) {
-            if (item.estaMarcadoParaSumir()) {
-                item.sumir(mundo);
+        for (Sumivel s : sumiveis) {
+            if (s.estaMarcadoParaSumir()) {
+                s.sumir(mundo);
             }
         }
 
-
-        boolean temAlguemVivo = false;
-        for (PersonagemJogavel p : personagensJogaveis) {
-            if (p.getVidas() > 0 && p.getCorpo() != null) {
-                temAlguemVivo = true;
-                break;
-            }
-        }
         for (PersonagemJogavel p : personagensJogaveis) {
             if (p instanceof PersonagemAtaque) {
                 PersonagemAtaque baleog = (PersonagemAtaque) p;
@@ -203,15 +196,23 @@ public class LostVikings extends ApplicationAdapter {
                             baleog.getCorpo().getPosition().x,
                             baleog.getCorpo().getPosition().y,
                             baleog.isViradoParaDireita(),
-                            "fruta", mundo,
-                            15f, true);
+                            "fruta", mundo, 15f, true);
 
                     objetosDeJogo.add(flecha);
+                    sumiveis.add(flecha);
+                    desenhaveis.add(flecha);
                     baleog.resetarDisparo();
                 }
             }
         }
 
+        boolean temAlguemVivo = false;
+        for (PersonagemJogavel p : personagensJogaveis) {
+            if (p.getVidas() > 0 && p.getCorpo() != null) {
+                temAlguemVivo = true;
+                break;
+            }
+        }
         if (!temAlguemVivo) {
             estadoAtual = EstadoJogo.FINAL;
         }
@@ -233,13 +234,10 @@ public class LostVikings extends ApplicationAdapter {
 
         batch.begin();
 
-        for (Personagem personagem : personagens) {
-            if (!personagem.estaMarcadoParaSumir()) {
-                personagem.desenhar(batch);
+        for (Desenhavel d : desenhaveis) {
+            if (!d.estaMarcadoParaSumir()) {
+                d.desenhar(batch);
             }
-        }
-        for (ItemColetavel item : itens) {
-            item.desenhar(batch);
         }
 
         batch.end();
