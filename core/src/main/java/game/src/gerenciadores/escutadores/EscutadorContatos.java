@@ -31,11 +31,11 @@ public class EscutadorContatos implements ContactListener {
 		Body corpoA = fixtureA.getBody();
 		Body corpoB = fixtureB.getBody();
 
-		// Verifica se ambos têm UserData
-		if (corpoA.getUserData() != null && corpoB.getUserData() != null) {
+// Resolve UserData primeiro no body e, se necessário, no fixture.
+        Object userA = corpoA.getUserData() != null ? corpoA.getUserData() : fixtureA.getUserData();
+        Object userB = corpoB.getUserData() != null ? corpoB.getUserData() : fixtureB.getUserData();
 
-			Object userA = corpoA.getUserData();
-			Object userB = corpoB.getUserData();
+        if (userA != null && userB != null) {
 
 			boolean colisaoJogadorInimigo = (userA instanceof PersonagemJogavel && userB instanceof Inimigo)
 					||
@@ -139,8 +139,10 @@ public class EscutadorContatos implements ContactListener {
 				: (userB instanceof Projetil ? (Projetil) userB : null);
 
 		if (inimigo != null && projetil != null) {
-			projetil.marcarParaSumir();
-			inimigo.perderVida();
+			if (projetil.getTime()) {
+				projetil.marcarParaSumir();
+				inimigo.perderVida();
+			}
 		}
 	}
 
@@ -164,8 +166,10 @@ public class EscutadorContatos implements ContactListener {
 				: (userB instanceof Projetil ? (Projetil) userB : null);
 
 		if (jogador != null && projetil != null) {
-			projetil.marcarParaSumir();
-			jogador.serAtingido();
+			if (!projetil.getTime()) {
+				projetil.marcarParaSumir();
+				jogador.serAtingido();
+			}
 		}
 	}
 

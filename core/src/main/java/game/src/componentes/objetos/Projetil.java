@@ -21,13 +21,13 @@ public class Projetil extends ObjetoColisivo implements Desenhavel{
 
     public Projetil(float x, float y, boolean viradoParaDireita, String Sprite, World mundo, float vel, boolean aliado) {
         if (!viradoParaDireita) {
-            x-=0.6;
+            x -= 0.6;
             vel = -vel;
         } else {
-            x+=0.6;
+            x += 0.6;
         }
         super(x, y, mundo);
-        this.aliado=aliado;
+        this.aliado = aliado;
 
         TextureRegion textura = new TextureRegion(GerenciadorDeAssets.getInstancia().getTexture(Sprite));
         this.sprite = new Sprite(textura);
@@ -38,7 +38,17 @@ public class Projetil extends ObjetoColisivo implements Desenhavel{
         }
 
         this.corpo.setGravityScale(0f);
+        this.corpo.setBullet(true);
         this.corpo.setUserData(this);
+        this.corpo.getFixtureList().first().setUserData(this);
+
+        com.badlogic.gdx.physics.box2d.Filter filtro = this.corpo.getFixtureList().first().getFilterData();
+        filtro.categoryBits = (short) FiltrosColisoes.ATAQUE;
+        filtro.maskBits = aliado
+                ? (short) (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO)
+                : (short) (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO);
+        this.corpo.getFixtureList().first().setFilterData(filtro);
+
         this.corpo.setLinearVelocity(new Vector2(vel, 0));
     }
 
@@ -65,12 +75,8 @@ public class Projetil extends ObjetoColisivo implements Desenhavel{
         defFixture.density = 1.0f;
         defFixture.friction = 0.5f;
         defFixture.restitution = 0.0f;
-        defFixture.filter.categoryBits = FiltrosColisoes.ATAQUE;
-        if(aliado) {
-            defFixture.filter.maskBits = (FiltrosColisoes.INIMIGO | FiltrosColisoes.TERRENO);
-        } else {
-            defFixture.filter.maskBits = (FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO);
-        }
+        defFixture.filter.categoryBits = (short) FiltrosColisoes.ATAQUE;
+        defFixture.filter.maskBits = (short) (FiltrosColisoes.INIMIGO | FiltrosColisoes.PERSONAGEM_JOGAVEL | FiltrosColisoes.TERRENO);
     }
 
     @Override
@@ -78,6 +84,7 @@ public class Projetil extends ObjetoColisivo implements Desenhavel{
         defCorpo = new BodyDef();
         defCorpo.fixedRotation = true;
         defCorpo.type = BodyType.DynamicBody;
+        defCorpo.bullet = true;
         defCorpo.position.set(posicao);
     }
 
@@ -105,6 +112,9 @@ public class Projetil extends ObjetoColisivo implements Desenhavel{
 
     public void marcarParaSumir() {
         marcadoParaSumir=true;
+    }
+    public boolean getTime() {
+        return aliado;
     }
 
 }
